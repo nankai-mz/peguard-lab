@@ -1,0 +1,12 @@
+title: PEGuard Demo Notepad Process
+id: 7724b151-6c5d-4f31-a499-f8ad71b4a6c2
+status: test
+description: Functional test for the Sysmon to Sigma pipeline; not a malicious behavior rule.
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\notepad.exe'
+  condition: selection
+level: informational

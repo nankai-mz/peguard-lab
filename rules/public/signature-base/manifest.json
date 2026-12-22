@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "upstream": "https://github.com/Neo23x0/signature-base",
+  "commit": "a09dc48ba4078e10d725169e860ef6a7fa598d79",
+  "retrieved_on": "2026-11-30",
+  "license": "Detection Rule License 1.1",
+  "files": {
+    "LICENSE": {
+      "sha256": "8a959b2413d0c83ca1b3ce9153076c649abf2e4bbfebbb493fb24c2074a1eb8a",
+      "git_blob": "a2486e663132108cffe118790d6195a662a39ab2",
+      "source_url": "https://github.com/Neo23x0/signature-base/blob/a09dc48ba4078e10d725169e860ef6a7fa598d79/LICENSE"
+    },
+    "yara/external-variable-rules.txt": {
+      "sha256": "b7c5171900cee70fc50fca019fc44221bdc4ac6ad60f1ae4bd4c26486ea55b41",
+      "git_blob": "e6fd08f1e5a55f2ee39fcc0bca21ee2822431fb7",
+      "source_url": "https://github.com/Neo23x0/signature-base/blob/a09dc48ba4078e10d725169e860ef6a7fa598d79/yara/external-variable-rules.txt"
+    },
+    "yara/apt_op_shadowhammer.yar": {
+      "sha256": "4fc51beca9ad5d31106f182af73292a4394ca4941d9756b8de7891d1ae6d73b5",
+      "git_blob": "9bcfa7f96eede7653af6b4d7ab7fd886f3f2d1f0",
+      "source_url": "https://github.com/Neo23x0/signature-base/blob/a09dc48ba4078e10d725169e860ef6a7fa598d79/yara/apt_op_shadowhammer.yar",
+      "count": 1,
+      "authors": [
+        "Florian Roth (Nextron Systems)"
+      ]
+    },
+    "yara/yara-rules_mal_drivers.yar": {
+      "sha256": "620c7ca1a3f695eca33b76863681f8b04a75f7335d949936256bfc0e6a2042a4",
+      "git_blob": "fffb09073e59b81026b6368eb374c2667cd05598",
+      "source_url": "https://github.com/Neo23x0/signature-base/blob/a09dc48ba4078e10d725169e860ef6a7fa598d79/yara/yara-rules_mal_drivers.yar",
+      "evidence_type": "heuristic",
+      "count": 22,
+      "authors": [
+        "Florian Roth"
+      ]
+    },
+    "yara/crime_andromeda_jun17.yar": {
+      "sha256": "6a3433c750cd2e5b3ca5ac36f3918a632cf57ab8b166cf45b3cfc7a67063c628",
+      "git_blob": "7d24f7fadf66ae80373e660fbf955a745216f3e0",
+      "source_url": "https://github.com/Neo23x0/signature-base/blob/a09dc48ba4078e10d725169e860ef6a7fa598d79/yara/crime_andromeda_jun17.yar",
+      "retrieved_on": "2026-12-03",
+      "count": 1,
+      "authors": [
+        "Florian Roth (Nextron Systems)"
+      ]
+    },
+    "yara/crime_fareit.yar": {
+      "sha256": "268afb931800e0389124e83e5d76cd0a172f65e0bf76a09d485703066c7a4e94",
+      "git_blob": "bf70109fe080adfaec6e98312e90924fe26f28e1",
+      "source_url": "https://github.com/Neo23x0/signature-base/blob/a09dc48ba4078e10d725169e860ef6a7fa598d79/yara/crime_fareit.yar",
+      "retrieved_on": "2026-12-03",
+      "count": 1,
+      "authors": [
+        "Florian Roth (Nextron Systems)"
+      ]
+    },
+    "yara/mal_avemaria_rat.yar": {
+      "sha256": "f880da003c17af4139d708dd38c9b992137f583b772cc857713565d518b8caa4",
+      "git_blob": "f788d68f230404bd94efde397813707238e96cb7",
+      "source_url": "https://github.com/Neo23x0/signature-base/blob/a09dc48ba4078e10d725169e860ef6a7fa598d79/yara/mal_avemaria_rat.yar",
+      "retrieved_on": "2026-12-03",
+      "count": 1,
+      "authors": [
+        "Florian Roth (Nextron Systems)"
+      ]
+    },
+    "yara/mal_coralwave_remcos_dropper.yar": {
+      "sha256": "8a0509a581ddb3e4d0bc27a640228ef80ae7542f57756bb4c2a402ca842d6767",
+      "git_blob": "42751d83c249875e9ad99188131bc689ab78c5d4",
+      "source_url": "https://github.com/Neo23x0/signature-base/blob/a09dc48ba4078e10d725169e860ef6a7fa598d79/yara/mal_coralwave_remcos_dropper.yar",
+      "retrieved_on": "2026-12-03",
+      "count": 1,
+      "authors": [
+        "xstp"
+      ]
+    },
+    "yara/mal_inc_ransomware.yar": {
+      "sha256": "aa815029ab15da9eca43b9e8257b0f836842702a670f07112e83c354e1529551",
+      "git_blob": "271d8ef19ee5fc679b2ce84a7141f9e88a1e3c1b",
+      "source_url": "https://github.com/Neo23x0/signature-base/blob/a09dc48ba4078e10d725169e860ef6a7fa598d79/yara/mal_inc_ransomware.yar",
+      "retrieved_on": "2026-12-03",
+      "count": 1,
+      "authors": [
+        "X__Junior"
+      ]
+    },
+    "yara/crime_ryuk_ransomware.yar": {
+      "sha256": "f96d71f30b76bac028f8ea7f1e121c0d7d66e209684ac33fabdced32b1600b1c",
+      "git_blob": "eadf175dfd1cc21c4cc3463e3a244091e8684285",
+      "source_url": "https://github.com/Neo23x0/signature-base/blob/a09dc48ba4078e10d725169e860ef6a7fa598d79/yara/crime_ryuk_ransomware.yar",
+      "retrieved_on": "2026-12-03",
+      "count": 1,
+      "authors": [
+        "Florian Roth (Nextron Systems)"
+      ],
+      "modules": [
+        "pe"
+      ]
+    },
+    "yara/crime_trickbot.yar": {
+      "sha256": "d28f3afa406dc736a15e7a20fe7f6dda27f4cb2d8b4737bb6961c78132cee4d3",
+      "git_blob": "595cff2c76be5759ac3a33ca8f4906b577e73671",
+      "source_url": "https://github.com/Neo23x0/signature-base/blob/a09dc48ba4078e10d725169e860ef6a7fa598d79/yara/crime_trickbot.yar",
+      "retrieved_on": "2026-12-03",
+      "count": 6,
+      "authors": [
+        "Florian Roth (Nextron Systems)"
+      ],
+      "modules": [
+        "pe"
+      ]
+    },
+    "yara/crime_mal_nitol.yar": {
+      "sha256": "882ffd622ffbadca01a4b47ffe85528f87c351bfa517a8e14b3c7fcb37ab75e5",
+      "git_blob": "88b47760d4151e0a63e206096e2e6bd90014ea77",
+      "source_url": "https://github.com/Neo23x0/signature-base/blob/a09dc48ba4078e10d725169e860ef6a7fa598d79/yara/crime_mal_nitol.yar",
+      "retrieved_on": "2026-12-03",
+      "count": 1,
+      "authors": [
+        "Florian Roth (Nextron Systems)"
+      ],
+      "modules": [
+        "pe"
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+title: 2-hrtg Exact SHA256 Process Execution
+id: fb9fbcc1-eccb-5ed2-a801-20260c3d0fcc
+status: experimental
+description: Detects process creation for the exact supplied file SHA256, regardless
+  of executable name. This identifies this sample only; it does not establish that
+  its later malicious payload succeeded. Requires Sysmon Event ID 1 with SHA256 hashing
+  enabled.
+references:
+- https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+- https://sigmahq.io/docs/basics/rules.html
+author: Lab5 local sample analysis
+date: '2026-11-02'
+logsource:
+  category: process_creation
+  product: windows
+falsepositives:
+- Authorized analysis or deliberate execution of the exact known sample
+level: high
+detection:
+  selection:
+    Hashes|contains: SHA256=e1764f7ada1025ab76bc1aedaf15388bccad85dc3a9bbdbf49ceb0a58c6c76c7
+  condition: selection

@@ -1,0 +1,22 @@
+title: 5-BossDaMajor Exact SHA256 Process Execution
+id: fe5f9ef9-4260-5049-b026-cd22bd82349c
+status: experimental
+description: Detects process creation for the exact supplied file SHA256, regardless
+  of executable name. This identifies this sample only; it does not establish that
+  its later malicious payload succeeded. Requires Sysmon Event ID 1 with SHA256 hashing
+  enabled.
+references:
+- https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+- https://sigmahq.io/docs/basics/rules.html
+author: Lab5 local sample analysis
+date: '2026-11-02'
+logsource:
+  category: process_creation
+  product: windows
+falsepositives:
+- Authorized analysis or deliberate execution of the exact known sample
+level: high
+detection:
+  selection:
+    Hashes|contains: SHA256=730a41a7656f606a22e9f0d68782612d6e00ab8cfe1260160b9e0b00bc2e442a
+  condition: selection

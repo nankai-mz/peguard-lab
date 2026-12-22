@@ -1,0 +1,25 @@
+title: HRTG BeiGuo Run Key Value Set
+id: 10f9b2b0-5bc2-5e09-bc34-cc02783c4736
+status: experimental
+description: Detects setting the BeiGuo Run value. The supplied HRTG sample contains
+  the corresponding registry path at raw offset 0x266823f. This is a static-analysis-derived
+  behavior hypothesis until observed in real Sysmon telemetry.
+references:
+- https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+- https://sigmahq.io/docs/basics/rules.html
+author: Lab5 local sample analysis
+date: '2026-11-02'
+logsource:
+  category: registry_set
+  product: windows
+falsepositives:
+- Malware analysis and security validation in an authorized lab
+- Legitimate files or registry values using the same names; validate process lineage
+level: high
+tags:
+- attack.persistence
+- attack.t1547.001
+detection:
+  selection:
+    TargetObject|endswith: \Software\Microsoft\Windows\CurrentVersion\Run\BeiGuo
+  condition: selection

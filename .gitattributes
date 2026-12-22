@@ -1,0 +1,3 @@
+# Preserve the exact bytes used by model and rule integrity checks.
+models/** -text
+rules/** -text

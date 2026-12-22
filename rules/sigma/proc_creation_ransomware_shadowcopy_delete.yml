@@ -1,0 +1,14 @@
+title: Ransomware Volume Shadow Copy Deletion
+id: 52123512-4c22-4412-9c12-78ad71b4a699
+status: experimental
+description: Detects process execution of vssadmin attempting to delete volume shadow copies
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith: '\vssadmin.exe'
+  selection_cmd:
+    CommandLine|contains: 'delete shadows'
+  condition: selection_image and selection_cmd
+level: high

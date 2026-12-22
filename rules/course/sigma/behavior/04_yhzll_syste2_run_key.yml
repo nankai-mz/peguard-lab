@@ -1,0 +1,25 @@
+title: YHZLL Syste2 Run Key Value Set
+id: 7285e7bc-78d3-57ea-9a50-15962ee26465
+status: experimental
+description: Detects setting the Syste2.exe Run value. The supplied YHZLL sample contains
+  this path at raw offset 0x1c7acc. Runtime coverage must be established from actual
+  events, separately from fixtures.
+references:
+- https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+- https://sigmahq.io/docs/basics/rules.html
+author: Lab5 local sample analysis
+date: '2026-11-02'
+logsource:
+  category: registry_set
+  product: windows
+falsepositives:
+- Malware analysis and security validation in an authorized lab
+- Legitimate files or registry values using the same names; validate process lineage
+level: high
+tags:
+- attack.persistence
+- attack.t1547.001
+detection:
+  selection:
+    TargetObject|endswith: \Software\Microsoft\Windows\CurrentVersion\Run\Syste2.exe
+  condition: selection

@@ -1,0 +1,22 @@
+title: 4-yhzll Exact SHA256 Process Execution
+id: e485be0e-d6e2-585d-a5e2-926c2f9188a7
+status: experimental
+description: Detects process creation for the exact supplied file SHA256, regardless
+  of executable name. This identifies this sample only; it does not establish that
+  its later malicious payload succeeded. Requires Sysmon Event ID 1 with SHA256 hashing
+  enabled.
+references:
+- https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+- https://sigmahq.io/docs/basics/rules.html
+author: Lab5 local sample analysis
+date: '2026-11-02'
+logsource:
+  category: process_creation
+  product: windows
+falsepositives:
+- Authorized analysis or deliberate execution of the exact known sample
+level: high
+detection:
+  selection:
+    Hashes|contains: SHA256=131b141acb1c4b1eb1b1654d7166feeef9dba521cee4216abd2d9ad48370797b
+  condition: selection

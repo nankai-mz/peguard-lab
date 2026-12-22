@@ -1,0 +1,32 @@
+title: BossDaMajor Mrsmajor Script And Payload File Creation
+id: 1be4f1bc-0dd8-5693-bacf-105f06d5abc6
+status: experimental
+description: Detects selected payload and script names in the hard-coded mrsmajor
+  directory. Raw sample offsets include 0x1d819d, 0x1d8a49, 0x1eaf45, 0x1eb225 and
+  0x1eb25b. This rule is not a general detector for all destructive behavior.
+references:
+- https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+- https://sigmahq.io/docs/basics/rules.html
+author: Lab5 local sample analysis
+date: '2026-11-02'
+logsource:
+  category: file_event
+  product: windows
+falsepositives:
+- Malware analysis and security validation in an authorized lab
+- Legitimate files or registry values using the same names; validate process lineage
+level: high
+tags:
+- attack.execution
+- attack.t1059.005
+detection:
+  selection_dir:
+    TargetFilename|contains: \mrsmajor\
+  selection_name:
+    TargetFilename|endswith:
+    - \mrsmjrgui.exe
+    - \launcher.vbs
+    - \mrsmajorlauncher.vbs
+    - \cpuusage.vbs
+    - \restart.vbs
+  condition: selection_dir and selection_name

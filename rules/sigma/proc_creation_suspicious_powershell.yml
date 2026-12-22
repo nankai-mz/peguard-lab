@@ -1,0 +1,14 @@
+title: Suspicious Encoded PowerShell Execution
+id: 63148151-2c1d-4f11-a499-e8ad71b4a688
+status: experimental
+description: Detects hidden and encoded powershell execution commonly used by droppers
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\powershell.exe'
+  selection_flags:
+    CommandLine|contains: '-enc'
+  condition: selection_img and selection_flags
+level: high

@@ -1,0 +1,31 @@
+title: BUG32 Associated Script And Payload File Creation
+id: a71d6728-0ae8-5ec4-8de9-49bb83f76618
+status: experimental
+description: Detects selected file names in the hard-coded BUG32 directory. Supplied-sample
+  raw offsets include 0x13d70, 0x198db0, 0x199048 and 0x199313. This is static evidence,
+  not proof of execution.
+references:
+- https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+- https://sigmahq.io/docs/basics/rules.html
+author: Lab5 local sample analysis
+date: '2026-11-02'
+logsource:
+  category: file_event
+  product: windows
+falsepositives:
+- Malware analysis and security validation in an authorized lab
+- Legitimate files or registry values using the same names; validate process lineage
+level: high
+tags:
+- attack.execution
+- attack.t1059.005
+detection:
+  selection_dir:
+    TargetFilename|contains: \bug32\
+  selection_name:
+    TargetFilename|endswith:
+    - \jaq.vbs
+    - \runner.vbs
+    - \ad.exe
+    - \fst.msi
+  condition: selection_dir and selection_name

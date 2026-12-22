@@ -1,0 +1,29 @@
+title: WannaCry Associated Dropped Executable Names
+id: 0e6579db-aa8c-5b52-84e2-f1c56f1e053a
+status: experimental
+description: 'Detects file creation of tasksche.exe, taskdl.exe or taskse.exe. These
+  names occur in the supplied sample bytes; file-name evidence alone is not family
+  attribution. Raw offsets: 0xf4d8, 0x342d41 and 0x359689. Runtime coverage is reported
+  separately.'
+references:
+- https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+- https://sigmahq.io/docs/basics/rules.html
+author: Lab5 local sample analysis
+date: '2026-11-02'
+logsource:
+  category: file_event
+  product: windows
+falsepositives:
+- Malware analysis and security validation in an authorized lab
+- Legitimate files or registry values using the same names; validate process lineage
+level: high
+tags:
+- attack.impact
+- attack.t1486
+detection:
+  selection:
+    TargetFilename|endswith:
+    - \tasksche.exe
+    - \taskdl.exe
+    - \taskse.exe
+  condition: selection

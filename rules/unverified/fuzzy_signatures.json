@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "description": "PEGuard Fuzzy Hash (SSDeep & TLSH) Threat Signature Database",
+  "generated_at": "2026-09-29T11:00:00Z",
+  "signatures": [
+    {
+      "id": "FUZZY-WC01",
+      "name": "WannaCry.Ransomware.Dropper",
+      "family": "WannaCry",
+      "severity": "critical",
+      "ssdeep": "49152:xW0H51wXpY3QxQ8HkI5aDkK4v7R3fFwL4k:xW0H51wXpY3QxQ8HkI5aDkK4v7R3fFw",
+      "tlsh": "T165751286B198DCB5E1444538883BE26693F7FE124D63864757C19D836E35F4C742A979",
+      "min_ssdeep_score": 50,
+      "max_tlsh_distance": 60,
+      "description": "WannaCry MS17-010 ransomware dropper component"
+    },
+    {
+      "id": "FUZZY-EM01",
+      "name": "Emotet.Banker.Trojan",
+      "family": "Emotet",
+      "severity": "high",
+      "ssdeep": "12288:m1DkjbK9fG5L0p4Y6zR7sT8uV9wX1yZ2A3:m1DkjbK9fG5L0p4Y6zR7sT8uV9wX1",
+      "tlsh": "T123741275A098DCA5E1444538883BE26693F7FE124D63864757C19D836E35F4C742A970",
+      "min_ssdeep_score": 55,
+      "max_tlsh_distance": 65,
+      "description": "Emotet polymorphic banking trojan loader"
+    },
+    {
+      "id": "FUZZY-LB01",
+      "name": "LockBit3.Ransomware.Builder",
+      "family": "LockBit",
+      "severity": "critical",
+      "ssdeep": "24576:gA8F9K2L3M4N5O6P7Q8R9S0T1U2V3W4X:gA8F9K2L3M4N5O6P7Q8R9S0T1U2V",
+      "tlsh": "T189741295A098DCA5E1444538883BE26693F7FE124D63864757C19D836E35F4C742A981",
+      "min_ssdeep_score": 50,
+      "max_tlsh_distance": 55,
+      "description": "LockBit 3.0 Black ransomware payload"
+    },
+    {
+      "id": "FUZZY-MK01",
+      "name": "Mimikatz.PassTheHash.Tool",
+      "family": "Mimikatz",
+      "severity": "high",
+      "ssdeep": "6144:m7FhJkL9vB3xZ1yC4wA2sD5tG8uK0pE6q:m7FhJkL9vB3xZ1yC4wA2sD5tG8u",
+      "tlsh": "T145741285A098DCA5E1444538883BE26693F7FE124D63864757C19D836E35F4C742A965",
+      "min_ssdeep_score": 50,
+      "max_tlsh_distance": 60,
+      "description": "Mimikatz credential and LSASS extraction utility"
+    }
+  ]
+}
