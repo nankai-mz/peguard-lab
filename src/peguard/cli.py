@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import stat
 import subprocess
 import sys
 import time
@@ -20,31 +21,49 @@ from .quarantine import QuarantineManager
 from .history import HistoryManager
 
 
-def _paths(inputs: list[Path], recursive: bool, excluded: Path | None):
-    seen: set[Path] = set()
+def _paths(inputs: list[Path], recursive: bool, excluded: Path | None, on_error=None):
+    seen = set()
 
     def walk_error(error):
-        raise error
+        if on_error is not None:
+            on_error(error)
+        else:
+            print(f"peguard: directory skipped: {error}", file=sys.stderr)
 
-    for source in inputs:
-        if source.is_file():
-            candidates = [source]
+    def linked(path):
+        info = path.lstat()
+        return stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+
+    def candidates(source):
+        if linked(source) or source.is_file():
+            yield source
         elif source.is_dir():
-            if recursive:
-                candidates = (
-                    Path(root) / name
-                    for root, dirs, files in os.walk(source, followlinks=False, onerror=walk_error)
-                    for name in sorted(files)
-                )
-            else:
-                candidates = (p for p in source.iterdir() if p.is_file())
+            for root, dirs, files in os.walk(source, followlinks=False, onerror=walk_error):
+                for name in sorted(files):
+                    yield Path(root) / name
+                if not recursive:
+                    break
+                for name in dirs.copy():
+                    try:
+                        if not linked(Path(root) / name):
+                            continue
+                    except OSError as exc:
+                        walk_error(exc)
+                    dirs.remove(name)
         else:
             raise ValueError(f"input does not exist: {source}")
-        for path in candidates:
-            resolved = path.resolve()
-            if resolved != excluded and resolved not in seen:
-                seen.add(resolved)
-                yield path
+
+    for source in inputs:
+        try:
+            for path in candidates(source):
+                key = Path(os.path.abspath(path))
+                if key not in seen and (excluded is None or key != excluded):
+                    seen.add(key)
+                    yield path
+        except FileNotFoundError:
+            raise ValueError(f"input does not exist: {source}") from None
+        except OSError as exc:
+            walk_error(exc)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -57,6 +76,7 @@ def main(argv: list[str] | None = None) -> int:
     scan.add_argument("--recursive", action="store_true")
     scan.add_argument("--workers", type=int, default=4)
     scan.add_argument("--completion-order", action="store_true", help="emit finished tasks first to avoid slow-file queue stalls")
+    scan.add_argument("--hash-only", action="store_true", help="compute SHA-256 without detection")
     scan.add_argument("--hash-db", type=Path)
     scan.add_argument("--yara-rule", type=Path, action="append", default=[])
     scan.add_argument("--yara-group", choices=YARA_GROUPS, action="append", default=[])
@@ -113,7 +133,7 @@ def main(argv: list[str] | None = None) -> int:
     # 5. VM-CHECK
     vm = sub.add_parser("vm-check", help="read-only VMware readiness check")
     vm.add_argument("--vmx", type=Path, required=True)
-    vm.add_argument("--vmrun", type=Path, default=Path("D:/VMware/vmrun.exe"))
+    vm.add_argument("--vmrun", type=Path)
 
     # 6. SIGMA-SCAN
     sigma = sub.add_parser("sigma-scan", help="evaluate supported Sigma rules against exported Sysmon XML")
@@ -292,7 +312,9 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.workers < 1 or args.max_file_mib < 1 or args.yara_timeout < 1 or args.ai_max_file_mib < 1:
             parser.error("workers and scan limits must be positive")
-        if args.output and any(source.is_file() and source.resolve() == args.output.resolve() for source in args.inputs):
+        if args.output and (args.output.is_symlink() or any(
+                source.is_file() and args.output.exists() and source.samefile(args.output)
+                for source in args.inputs)):
             raise ValueError("output file must not be an input file")
 
         from .ai import EmberModel
@@ -301,8 +323,16 @@ def main(argv: list[str] | None = None) -> int:
         fuzzy_db = load_engine("fuzzy", [args.fuzzy_db]) if args.fuzzy_db else None
 
         yara_paths = select_yara_paths(args.yara_group, args.yara_rule)
+        hash_db = load_hash_db(args.hash_db)
+        detecting = bool(hash_db or yara_paths or args.ai_model or getattr(fuzzy_db, "signatures", None))
+        if not detecting and args.quarantine_malicious:
+            raise ValueError("Quarantine requires a detection engine")
+        if args.hash_only and (args.hash_db or args.fuzzy_db or detecting or args.quarantine_malicious):
+            raise ValueError("--hash-only cannot be used with detection or quarantine")
+        if not detecting and not (args.hash_only or args.fuzzy_hashes):
+            raise ValueError("No detection engine selected. Use --hash-only for inventory.")
         scanner = Scanner(
-            hash_db=load_hash_db(args.hash_db),
+            hash_db=hash_db,
             yara_rules=load_yara_rules(yara_paths),
             max_file_size=args.max_file_mib * 1024 * 1024,
             yara_timeout=args.yara_timeout,
@@ -314,7 +344,7 @@ def main(argv: list[str] | None = None) -> int:
         qm = QuarantineManager() if args.quarantine_malicious else None
         hm = HistoryManager() if args.record_history else None
         session_id = f"SCAN-{uuid.uuid4().hex[:8].upper()}"
-        engines = ["sha256"] if args.hash_db else []
+        engines = ["sha256"] if args.hash_db else (["hash_only"] if args.hash_only else [])
         if yara_paths:
             engines.append("yara")
         if args.ai_model:
@@ -322,19 +352,26 @@ def main(argv: list[str] | None = None) -> int:
         if args.fuzzy_hashes or fuzzy_db:
             engines.append("fuzzy")
 
-        if hm:
-            target_desc = ", ".join(str(p) for p in args.inputs)
-            hm.start_session(session_id, target_desc, engines)
+        saved = []
+        walk_errors = []
+
+        def warn(error):
+            walk_errors.append(str(error))
+            print(f"peguard: directory skipped: {error}", file=sys.stderr)
 
         output = args.output.open("w", encoding="utf-8", newline="\n") if args.output else sys.stdout
         summary = Counter()
         verdicts = Counter()
         byte_count = 0
         start = time.perf_counter()
+        started = False
         try:
             scan_status = "completed"
-            excluded = args.output.resolve() if args.output else None
-            for result in scanner.scan_many(_paths(args.inputs, args.recursive, excluded), args.workers,
+            if hm:
+                hm.start_session(session_id, ", ".join(map(str, args.inputs)), engines)
+                started = True
+            excluded = Path(os.path.abspath(args.output)) if args.output else None
+            for result in scanner.scan_many(_paths(args.inputs, args.recursive, excluded, warn), args.workers,
                                             completion_order=args.completion_order):
                 res_dict = result.as_dict()
                 res_dict["engines_enabled"] = engines
@@ -354,25 +391,15 @@ def main(argv: list[str] | None = None) -> int:
                     except Exception as q_exc:
                         res_dict["quarantine_error"] = str(q_exc)
 
-                # History tracking
-                if hm and result.status == "scanned":
-                    if result.verdict in {"malicious", "suspicious"}:
-                        hm.record_threat(
-                            session_id=session_id,
-                            file_path=result.path,
-                            file_size=result.size,
-                            sha256=result.sha256,
-                            verdict=result.verdict,
-                            threat_score=result.threat_score or 0.0,
-                            severity=result.severity or "medium",
-                            summary_reason=result.summary_reason or "",
-                            evidence=[e.__dict__ if hasattr(e, "__dict__") else e for e in result.evidence],
-                        )
-
+                if not detecting and result.status == "scanned":
+                    res_dict.update(verdict="unknown", threat_score=None, severity=None, action_recommendation=None,
+                                    summary_reason="Fingerprint inventory only")
                 output.write(json.dumps(res_dict, ensure_ascii=False) + "\n")
+                if hm:
+                    saved.append(res_dict)
                 summary[result.status] += 1
-                if result.status == "scanned":
-                    verdicts[result.verdict] += 1
+                if result.status == "scanned" or (result.status == "partial_scan" and result.verdict != "unknown"):
+                    verdicts[res_dict["verdict"]] += 1
                 if result.size is not None:
                     byte_count += result.size
         except KeyboardInterrupt:
@@ -384,8 +411,11 @@ def main(argv: list[str] | None = None) -> int:
             if args.output:
                 output.close()
             wall = time.perf_counter() - start
-            if hm:
+            if walk_errors and scan_status == "completed":
+                scan_status = "partial"
+            if started:
                 hm.finish_session(
+                    results=saved,
                     session_id=session_id,
                     total_files=sum(summary.values()),
                     scanned_files=summary["scanned"],
@@ -402,6 +432,7 @@ def main(argv: list[str] | None = None) -> int:
                 "files": sum(summary.values()),
                 "bytes": byte_count,
                 "wall_seconds": round(wall, 3),
+                "directory_errors": len(walk_errors),
                 "status_counts": summary,
                 "verdict_counts": verdicts,
                 "session_status": scan_status,
@@ -409,7 +440,7 @@ def main(argv: list[str] | None = None) -> int:
             }, ensure_ascii=False),
             file=sys.stderr,
         )
-        return 130 if scan_status == "cancelled" else 0
+        return 130 if scan_status == "cancelled" else int(bool(walk_errors))
     except (ET.ParseError, ImportError, OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as exc:
         print(f"peguard: {exc}", file=sys.stderr)
         return 2

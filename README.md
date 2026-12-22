@@ -2,7 +2,13 @@
 
 PEGuard 是面向用户文件和目录的 Windows PE 检测软件原型，支持多引擎静态扫描、导入 Sysmon 日志及查看检测证据。教材 Lab 与课程指定的 5 个真实样本用于固定回归。公开规则与 VirusShare 批测、独立良性评测和交付版 GUI 是独立验收项。 [使用手册](PEGuard使用手册.md) · [开发手册](PEGuard后续开发手册.md) · [技术报告初稿](PEGuard技术报告.md)
 
-[AI 历史回放](results/ember-20261217/replay-131/verified-summary.json)已核验。相对 36 条公开规则，模型新增 10 个可疑告警，均来自 21 个参考阳性，110 个良性对照未告警。融合组与 AI 单独组的判定一致。新独立评测仍待执行。
+[AI 历史回放](results/ember-20261217/replay-131/verified-summary.json)已核验。相对 36 条公开规则，模型新增 10 个可疑告警，均来自 21 个参考阳性，110 个良性对照未告警。融合组与 AI 单独组的判定一致。已核对 [v2 评分包](results/ember-20261217/guest-scores-v2/audit.json)。[同源时间外验证](results/ember-20261217/external-v1/报告.md)覆盖 5,643 条特征。新来源原始 PE 的端到端对照仍待执行。
+
+本次[审核复核与修订](PEGuard技术报告.md#审核复核与修订)调整了扫描入口。GUI 默认启用内置和公开 YARA。CLI 检测需显式选择引擎，例如 `--yara-group public`。仅生成摘要使用 `--hash-only`。桌面基础依赖可用 `pip install -e ".[desktop]"` 安装，含 AI 的完整环境仍按锁文件配置。
+
+[教材 Sigma 规则与行为验证](教材Sigma规则与行为验证.md) · [72 个条目覆盖表](rules/course/evidence/textbook-coverage.csv) · [逐事件回放](rules/course/evidence/textbook-replay.json)
+
+第 3 章 Procmon 记录命中 16 次，第 7 章原生调试记录命中 7 次，第 11 章受控组件摘录命中 1 次。归档 Sysmon XML 未发现教材命中。详见验证记录中的来源与限制。
 
 ## 当前能力与状态
 
@@ -11,7 +17,7 @@ PEGuard 是面向用户文件和目录的 Windows PE 检测软件原型，支持
 | 哈希与模糊匹配 | SHA-256、SSDeep 分桶、TLSH 距离；按各自指标分级 | 合成文件功能测试；可信默认哈希/指纹库均为 0 条 |
 | 静态规则 | 内置实验规则、课程自编规则、36 条公开 YARA，可自行指定规则文件 | 64 个可扫描教材 PE 和 5 个指定真实样本命中预期自编规则。36 条公开规则在来宾独立复测中检出 0/21，误报 0/110。另有 [2777 条规则候选版](results/public-20261217/README.md)，同批回放检出 0/21，误报 0/110 |
 | AI 检测 | EMBER2024 2568 维特征适配、LightGBM 训练/推理、模型摘要校验 | [候选模型](models/ember-pe.txt)已接入，默认关闭。校准集召回率 62.17%，误报率 0.0886%，[独立评测待执行](EMBER2024训练与独立评测计划.md) |
-| 动态规则 | Sysmon XML 离线导入，支持事件 1、11、13；默认 2 条进程创建规则 | 无害 PowerShell 的静态结果与归档根事件已关联为 `bound`。实验五归档回放复现 5 条样本识别命中和 2 条文件创建命中 |
+| 动态规则 | Sysmon XML 离线导入，支持事件 1、6、7、11、13。内置 2 条，选配课程组 94 条 | 无害 PowerShell 的静态结果与归档根事件已关联为 `bound`。实验五归档回放复现 5 条样本识别命中和 2 条文件创建命中 |
 
 `rules/course/` 收录课程自编规则和教材回归证据。使用时按需指定文件，详细范围见[课程规则说明](rules/course/README.md)。
 
@@ -32,7 +38,7 @@ GUI 默认关闭 AI。勾选 AI 后必须提供模型及匹配的 JSON 元数据
 .\.venv\Scripts\python.exe scripts\validate_stage1.py --output-dir results\validation-next-run
 ```
 
-验证脚本使用无害临时文件、不可执行的最小 PE 头部和合成 Sysmon 日志。当前源码的完整宿主回归为 **106 项测试通过、0 跳过**，覆盖规则来源追踪、GUI 扫描和历史导出、离线 Sigma 匹配、行为归属及评测证据的复算。 [宿主回归与 GUI 离屏截图](results/evaluation-evidence-20261201/validation/)
+验证脚本使用无害临时文件、不可执行的最小 PE 头部和合成 Sysmon 日志。当前源码的完整宿主回归为 **128 项测试通过、0 跳过**，覆盖规则来源追踪、GUI 扫描和历史导出、离线 Sigma 匹配、行为归属及评测证据的复算。 [本轮回归日志](results/textbook-sigma-tests.log) · [历史宿主回归与 GUI 离屏截图](results/evaluation-evidence-20261201/validation/)
 
 宿主命令默认使用 PowerShell 7；来宾采集器同时验证 Windows PowerShell 5.1 兼容性。
 

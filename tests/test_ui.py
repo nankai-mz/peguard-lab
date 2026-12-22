@@ -40,6 +40,19 @@ class GuiTests(unittest.TestCase):
         self.hashes.write_text(json.dumps({"schema_version": 1,
             "signatures": {self.digest: "harmless synthetic positive"}}), encoding="utf-8")
 
+    def test_empty_log_and_result_filter(self):
+        tab = self.window.tab_sigma
+        tab.log_path.setText("   ")
+        tab._run_or_cancel()
+        self.assertIn("请选择", tab.status.text())
+        self.window.alerts_only.setChecked(True)
+        for verdict in ("no_detection", "suspicious"):
+            self.window._on_item_scanned(dict(path=str(self.file), status="scanned", verdict=verdict))
+        self.assertTrue(self.window.table_results.isRowHidden(0))
+        self.assertFalse(self.window.table_results.isRowHidden(1))
+        self.window.alerts_only.setChecked(False)
+        self.assertFalse(self.window.table_results.isRowHidden(0))
+
     def _worker(self, **kwargs):
         from peguard.ui.app import ScanWorker
         options = dict(inputs=[self.file], recursive=False,
@@ -53,6 +66,22 @@ class GuiTests(unittest.TestCase):
         worker.error_signal.connect(errors.append)
         worker.run()
         return results, finished, errors
+
+    @unittest.skipUnless(importlib.util.find_spec("sigma"), "pysigma not installed")
+    def test_course_module_event_in_gui(self):
+        xml = self._log_event(33).replace("<EventID>1", "<EventID>7").replace("notepad.exe", "OUTLOOK.EXE")
+        xml = xml.replace("</EventData>", r'<Data Name="ImageLoaded">C:\Windows\SysWOW64\spoolvxx32.dll</Data></EventData>')
+        log = self.root / "synthetic-module.xml"
+        log.write_text(xml, encoding="utf-8")
+        tab = self.window.tab_sigma
+        tab.builtin.setChecked(False)
+        tab.course.setChecked(True)
+        tab.log_path.setText(str(log))
+        tab.btn_run.click()
+        self._wait_for_sigma()
+        self.assertIn("规则 94 条", tab.status.text())
+        match, = tab.model.records
+        self.assertEqual((match["event_record_id"], match["rule_title"]), ("33", "PMA Lab11 02 module"))
 
     def _wait_for_sigma(self):
         tab = self.window.tab_sigma
@@ -90,7 +119,8 @@ class GuiTests(unittest.TestCase):
         tab.course.setChecked(True)
         tab.btn_run.click()
         self._wait_for_sigma()
-        self.assertIn("规则 13 条", tab.status.text())
+        # 2 built-in + 94 course + 1 user-provided rule
+        self.assertIn("规则 97 条", tab.status.text())
         expected, = list(scan_events(log, load_sigma_rules([rule])))
         self.assertEqual(tab.model.records, [expected])
         self.assertEqual(tab.model.index(0, 1).data(), "27")
@@ -158,7 +188,7 @@ class GuiTests(unittest.TestCase):
                          model.with_suffix(".txt.json").is_file() and
                          all(importlib.util.find_spec(m) is not None for m in ("lightgbm", "thrember")))
         self.assertFalse(self.window.chk_ai.isChecked())
-        self.assertIn("6 条规则", self.window.lbl_yara_status.text())
+        self.assertIn("42 条规则", self.window.lbl_yara_status.text())
         self.assertIn("2 条", self.window.lbl_sigma_status.text())
 
     def test_invalid_selected_model_aborts_without_items_or_success(self):
@@ -342,7 +372,11 @@ class GuiTests(unittest.TestCase):
         self.assertTrue(self.file.exists())
         self.assertEqual(self.window.quarantine_manager.list_all(), [])
         self.assertIn("SHA-256 mismatch", self.window.current_threats[0]["quarantine_error"])
-        self.notifications["warning"].assert_called_once()
+        self.notifications["warning"].assert_not_called()
+        self.assertIn("隔离失败", self.window.table_results.item(0, 4).text())
+        self.window._on_scan_finished(dict(files=1, total=1, wall_seconds=0.1,
+            malicious=1, suspicious=0, clean=0, errors=0))
+        self.assertIn("自动隔离失败: 1", self.notifications["information"].call_args.args[2])
 
     def test_history_failure_is_visible(self):
         self.window.session_id = "test"

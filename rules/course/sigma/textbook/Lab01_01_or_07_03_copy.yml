@@ -1,0 +1,22 @@
+title: PMA Lab01 01 or 07 03 copy
+id: 2436425e-25a6-554a-afcb-e9414ca4b5f6
+status: experimental
+description: Experiment 1 static indicator. A redirected private fixture is not system
+  deployment.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection:
+    Image|endswith:
+    - \Lab01-01.exe
+    - \Lab07-03.exe
+    TargetFilename|endswith:
+    - \System32\kerne132.dll
+    - \SysWOW64\kerne132.dll
+  condition: selection
+falsepositives:
+- Controlled training, renamed files or a coincidentally matching artifact. Verify
+  origin.
+level: medium

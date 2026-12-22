@@ -1,0 +1,21 @@
+title: PMA Lab03 04 config
+id: 8404781f-0484-5cc7-bdf2-21566316c436
+status: experimental
+description: Experiment 4 Procmon. Distinguish requests and changes from completed
+  deletion. The space after Microsoft is significant. Lab16 is a static hypothesis.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection:
+    Image|endswith:
+    - \Lab03-04.exe
+    - \Lab09-01.exe
+    - \Lab16-01.exe
+    TargetObject|endswith: \Microsoft \XPS\Configuration
+  condition: selection
+falsepositives:
+- Controlled training, renamed files or a coincidentally matching artifact. Verify
+  origin.
+level: medium

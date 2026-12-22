@@ -46,7 +46,7 @@ try {
     $sampleSha = (Get-FileHash -LiteralPath $powershellImage -Algorithm SHA256).Hash.ToLowerInvariant()
     $report.sample_sha256 = $sampleSha
     $report.archived_sample_sha256 = $archivedManifest.sample_sha256
-    & $python -B -I -X utf8 -m peguard scan $powershellImage --workers 1 --output $staticPath
+    & $python -B -I -X utf8 -m peguard scan $powershellImage --yara-group builtin --workers 1 --output $staticPath
     if ($LASTEXITCODE -ne 0) { throw "Static scan exited with $LASTEXITCODE." }
     $records = @(Get-Content -LiteralPath $staticPath -Encoding utf8 | ConvertFrom-Json -DateKind String)
     if ($records.Count -ne 1 -or $records[0].status -ne 'scanned' -or $records[0].sha256 -ne $sampleSha) {

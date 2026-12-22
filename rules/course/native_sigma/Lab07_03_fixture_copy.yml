@@ -1,0 +1,20 @@
+title: PMA Lab07 03 fixture copy
+id: e38884f6-f15c-552c-a820-6f022fc31887
+status: experimental
+description: Experiment 6. Successful redirected copy to the private fixture only.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: peguard_api_return
+detection:
+  selection:
+    Image|endswith: \Lab07-03.exe
+    Api: CopyFileA
+    Result: 1
+    Source: Lab07-03.dll
+    EffectiveDestination|endswith: \deploy\kerne132.dll
+  condition: selection
+falsepositives:
+- Controlled training, renamed files or a coincidentally matching artifact. Verify
+  origin.
+level: medium

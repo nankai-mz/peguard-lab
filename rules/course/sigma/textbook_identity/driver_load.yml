@@ -1,0 +1,45 @@
+title: PMA identity Lab10-03.sys
+id: e46bc179-e3f1-541d-8ce8-86ba4ca98976
+status: experimental
+description: Exact textbook inventory marker in Sysmon Hashes. This does not establish
+  behavior or intent.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: driver_load
+detection:
+  exact:
+    Hashes: SHA256=59d09b747441ed35e0fc0b5b352b4c66532f1fdd4646457a5ea972f067a55b30
+  first:
+    Hashes|startswith: SHA256=59d09b747441ed35e0fc0b5b352b4c66532f1fdd4646457a5ea972f067a55b30,
+  middle:
+    Hashes|contains: ',SHA256=59d09b747441ed35e0fc0b5b352b4c66532f1fdd4646457a5ea972f067a55b30,'
+  last:
+    Hashes|endswith: ',SHA256=59d09b747441ed35e0fc0b5b352b4c66532f1fdd4646457a5ea972f067a55b30'
+  condition: exact or first or middle or last
+falsepositives:
+- Authorized course analysis of the same file.
+level: informational
+---
+title: PMA identity Lab10-01.sys
+id: 7b122367-8c7a-57b6-b5a4-bc675b5f61e3
+status: experimental
+description: Exact textbook inventory marker in Sysmon Hashes. This does not establish
+  behavior or intent.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: driver_load
+detection:
+  exact:
+    Hashes: SHA256=d12a2c116a12993cfcf2f432a4fe53f8f6b3686e33ed8f7e8ff4628a37bd616e
+  first:
+    Hashes|startswith: SHA256=d12a2c116a12993cfcf2f432a4fe53f8f6b3686e33ed8f7e8ff4628a37bd616e,
+  middle:
+    Hashes|contains: ',SHA256=d12a2c116a12993cfcf2f432a4fe53f8f6b3686e33ed8f7e8ff4628a37bd616e,'
+  last:
+    Hashes|endswith: ',SHA256=d12a2c116a12993cfcf2f432a4fe53f8f6b3686e33ed8f7e8ff4628a37bd616e'
+  condition: exact or first or middle or last
+falsepositives:
+- Authorized course analysis of the same file.
+level: informational

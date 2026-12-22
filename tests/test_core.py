@@ -31,6 +31,30 @@ def minimal_pe() -> bytes:
     return bytes(data)
 
 
+def inert_import_table():
+    """Header and import records only. No entry point or executable section."""
+    data = bytearray(minimal_pe() + bytes(1024))
+    optional = 0x98
+    struct.pack_into("<II", data, optional + 32, 0x1000, 0x200)
+    struct.pack_into("<II", data, optional + 56, 0x2000, 0x200)
+    struct.pack_into("<I", data, optional + 108, 16)
+    struct.pack_into("<II", data, optional + 120, 0x1000, 60)
+    struct.pack_into("<8sIIII", data, optional + 240, b".idata", 1024, 0x1000, 1024, 0x200)
+    for n, (dll, names) in enumerate([
+        (b"kernel32.dll", [b"IsDebuggerPresent", b"CheckRemoteDebuggerPresent"]),
+        (b"ntdll.dll", [b"NtQueryInformationProcess"]),
+    ]):
+        base = 0x300 + n * 256
+        rva = base + 0xe00
+        data[base:base+len(dll)] = dll
+        struct.pack_into("<5I", data, 0x200 + n * 20, rva+32, 0, 0, rva, rva+32)
+        for j, name in enumerate(names):
+            offset = 64 + j * 64
+            struct.pack_into("<Q", data, base + 32 + j * 8, rva + offset)
+            data[base+offset+2:base+offset+2+len(name)] = name
+    return data
+
+
 class ScannerTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -38,6 +62,79 @@ class ScannerTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.pe = self.root / "sample.exe"
         self.pe.write_bytes(minimal_pe())
+
+    def test_partial_scan_keeps_alert_and_rechecks_file(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        ai = Mock(max_file_size=1, threshold=0.9)
+        rule = SimpleNamespace(rule="Fixture", meta={"score": 85})
+        yara = Mock()
+        yara.match.return_value = [rule]
+        scanner = Scanner(yara_rules=yara, ai_model=ai)
+        result = scanner.scan(self.pe)
+        self.assertEqual((result.status, result.verdict, result.ai_status),
+                         ("partial_scan", "suspicious", "skipped_oversize"))
+        self.assertEqual(result.evidence[0].level, "high")
+        self.assertEqual(result.action_recommendation, "review")
+        ai.score.assert_not_called()
+        self.assertEqual(Scanner(ai_model=ai).scan(self.pe).verdict, "unknown")
+        manifest = self.root / "labels.csv"
+        manifest.write_text(f"path,label\n{self.pe},malicious\n", encoding="utf-8")
+        output = self.root / "results.jsonl"
+        output.write_text(json.dumps(result.as_dict()), encoding="utf-8")
+        report = evaluate(manifest, output)
+        self.assertEqual(report["partial_alerts"], {"suspicious": 1})
+        self.assertEqual(report["scored_count"], 0)
+        digest = result.sha256
+        self.assertEqual(Scanner(hash_db={digest: "hit"}, ai_model=ai).scan(self.pe).ai_status,
+                         "hash_short_circuit")
+        with unittest.mock.patch.object(Path, "stat", side_effect=[
+                self.pe.stat(), self.pe.stat(), self.pe.stat(),
+                SimpleNamespace(st_size=0, st_mtime_ns=0)]):
+            changed = scanner.scan(self.pe)
+        self.assertEqual((changed.status, changed.evidence), ("changed_during_scan", []))
+
+    def test_overlapping_header_and_bounds(self):
+        data = bytearray(minimal_pe())
+        data[16:42] = data[128:154]
+        struct.pack_into("<I", data, 60, 16)
+        self.pe.write_bytes(data)
+        self.assertEqual(identify_pe(self.pe).kind, "PE32+")
+        self.pe.write_bytes(data[:70])
+        with self.assertRaises(InvalidPE):
+            identify_pe(self.pe)
+
+    def test_directory_error_and_alias_do_not_hide_regular_file(self):
+        from unittest.mock import patch
+        from peguard.cli import _paths
+        def walk(source, followlinks, onerror):
+            onerror(PermissionError("unreadable"))
+            yield source, [], ["00-link.exe", self.pe.name]
+        errors = []
+        with patch("peguard.cli.os.walk", walk), patch.object(Path, "resolve", return_value=self.pe):
+            paths = list(_paths([self.root, self.pe], True, None, errors.append))
+        self.assertEqual(paths, [self.root / "00-link.exe", self.pe])
+        self.assertEqual(len(errors), 1)
+
+    def test_multiline_sigma_contains(self):
+        from peguard.sigma_events import load_sigma_rules
+        from peguard.signatures import PROJECT_ROOT
+        rule, = load_sigma_rules([PROJECT_ROOT / "rules/sigma/proc_creation_suspicious_powershell.yml"])
+        self.assertTrue(rule.predicate({"image": r"C:\powershell.exe", "commandline": "first\r\n-ENC test\n"}))
+
+    def test_cli_requires_engine_and_saves_results_once(self):
+        from unittest.mock import patch
+        from peguard.history import HistoryManager
+        history = HistoryManager(self.root / "history.db")
+        db = self.root / "db.json"
+        db.write_text(json.dumps({"schema_version": 1, "signatures": {
+            hashlib.sha256(minimal_pe()).hexdigest(): "fixture"}}))
+        with patch("peguard.cli.HistoryManager", return_value=history), redirect_stderr(io.StringIO()), redirect_stdout(io.StringIO()):
+            self.assertEqual(main(["scan", str(self.pe)]), 2)
+            self.assertEqual(main(["scan", str(self.pe), "--hash-db", str(db), "--record-history"]), 0)
+        session = history.list_sessions()[0].session_id
+        self.assertEqual(len(history.get_session_threats(session)), 1)
+        self.assertEqual(history.get_session_results(session)[0]["ai_status"], "disabled")
 
     def test_pe_format_and_clean_scan(self):
         info = identify_pe(self.pe)
@@ -116,7 +213,7 @@ class ScannerTests(unittest.TestCase):
             history = HistoryManager(self.root / f"{status}.db")
             with patch("peguard.cli.HistoryManager", return_value=history), patch(
                     "peguard.cli.Scanner.scan_many", side_effect=exception), redirect_stderr(io.StringIO()):
-                code = main(["scan", str(self.pe), "--record-history",
+                code = main(["scan", str(self.pe), "--hash-only", "--record-history",
                              "--output", str(self.root / f"{status}.jsonl")])
             self.assertEqual(code, expected_code)
             self.assertEqual(history.list_sessions()[0].status, status)
@@ -138,19 +235,19 @@ class ScannerTests(unittest.TestCase):
             "Mimikatz_Credentials_Dump": b"sekurlsa::logonpasswords",
             "Suspicious_Process_Injection": b"VirtualAllocEx WriteProcessMemory CreateRemoteThread",
             "UPX_Compressed_PE": b"UPX0 UPX1",
-            "Suspicious_Anti_Debug": b"IsDebuggerPresent CheckRemoteDebuggerPresent NtQueryInformationProcess",
+            "Suspicious_Anti_Debug": None,
             "Ransomware_Common_Strings": b"vssadmin.exe Delete Shadows",
             "WannaCry_Indicators": b"WNcry@2ol7 taskse.exe",
         }
         scanner = Scanner(yara_rules=rules)
         for name, payload in positives.items():
             with self.subTest(rule=name):
-                self.pe.write_bytes(minimal_pe() + payload)
+                self.pe.write_bytes(inert_import_table() if payload is None else minimal_pe() + payload)
                 result = scanner.scan(self.pe)
                 self.assertEqual(result.status, "scanned")
                 self.assertIn(name, [ev.name for ev in result.evidence])
                 self.assertEqual(result.verdict, "suspicious")
-        self.pe.write_bytes(minimal_pe() + b"benign synthetic negative fixture")
+        self.pe.write_bytes(minimal_pe() + b"IsDebuggerPresent CheckRemoteDebuggerPresent NtQueryInformationProcess")
         self.assertEqual(scanner.scan(self.pe).evidence, [])
 
     @unittest.skipUnless(importlib.util.find_spec("yara"), "yara-python not installed")
@@ -277,9 +374,10 @@ class ScannerTests(unittest.TestCase):
     def test_cli_scan_and_output_guard(self):
         output = self.root / "scan.jsonl"
         with redirect_stderr(io.StringIO()):
-            self.assertEqual(main(["scan", str(self.pe), "--output", str(output)]), 0)
+            self.assertEqual(main(["scan", str(self.pe), "--hash-only", "--output", str(output)]), 0)
         row = json.loads(output.read_text(encoding="utf-8").strip())
         self.assertEqual(row["status"], "scanned")
+        self.assertEqual(row["verdict"], "unknown")
         original = self.pe.read_bytes()
         with redirect_stderr(io.StringIO()):
             self.assertEqual(main(["scan", str(self.pe), "--output", str(self.pe)]), 2)

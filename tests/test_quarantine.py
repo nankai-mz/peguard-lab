@@ -105,14 +105,14 @@ class QuarantineManagerTests(unittest.TestCase):
         self.assertEqual(self.manager.list_all(), [])
         self.assertEqual(list(self.vault_dir.glob("*.vault")), [])
 
-    def test_failed_manifest_commit_keeps_original_and_package(self):
+    def test_failed_manifest_commit_keeps_original_and_removes_orphan(self):
         source = self._sample()
         with patch.object(self.manager, "_save_records", side_effect=OSError("disk full")):
             with self.assertRaises(OSError):
                 self.manager.quarantine_file(source)
         self.assertTrue(source.exists())
         self.assertEqual(self.manager.list_all(), [])
-        self.assertEqual(len(list(self.vault_dir.glob("*.vault"))), 1)
+        self.assertEqual(len(list(self.vault_dir.glob("*.vault"))), 0)
 
     def test_corrupted_payload_is_not_restored(self):
         source = self._sample()

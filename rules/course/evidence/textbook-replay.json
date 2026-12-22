@@ -1,0 +1,688 @@
+{
+  "files": {
+    "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/evidence_manifest.json": "3d21b94b6d8bdb027ec6da3a5fc4dd53e3c69f4ea1dde4244b6346459b74e8b6",
+    "第六次实验/lab6_results/SHA256SUMS.csv": "87e6c8042abd8d00f36d8771cf2cc5edf9a690abb1a768eec4d8cccfface9dde",
+    "第一次实验/实验一-恶意代码分析实验报告-2413807-缪臻.docx": "88f05d5f154df22d4d8520a220ac3c6c65efb97a5708b54ee321cd95ae68f6ad",
+    "第二次实验/实验二-YARA检测与性能测试实验报告-2413807-缪臻.docx": "d65bdd86c421ccba522357fd11d75708b07be61629fc162ac0e90173413031d9",
+    "第三次实验/实验三-恶意代码分析环境配置实验报告-2413807-缪臻.docx": "89fde10fa94705e3d05ad4abd5fe38e7d3fd5d2af2881674b2390fd0a5a398f5",
+    "第四次实验/实验四-恶意代码基础动态分析实验报告-2413807-缪臻.docx": "6aac52ae5cdac7d715518f11f1921076d9bbe0d8b38177f6e5bc50f85359b7e7",
+    "第五次实验/实验五-Sigma检测规则实验报告-2413807-缪臻.docx": "3e3b8837fdba389d399bf404b49d9c1f36454c9ad35398560e9db69548d85c92",
+    "第六次实验/实验六-Windows恶意代码分析实验报告-2413807-缪臻.docx": "25ba35b6781e35a881b82830ed6b460dbf42e43dcd55374d362540f57670c1cb",
+    "第七次实验/实验七-R77隐藏效果验证实验报告-2413807-缪臻.docx": "dc6e2c39aec803122713bfd9949ff912710d41eb76e45279ced4e043b593a8cd",
+    "第八次实验/实验八-Lab11恶意代码行为分析实验报告-2413807-缪臻.docx": "e5ee2d8721b39eef2ec00b65b4c58ba51d9fa195a8c3ccbdba925123ca0970d5",
+    "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/static/sample_inventory.json": "b63ac2a37373dd0cdd354914a8202130e2cabe4c0f5fe34190a3e70a6079ba74",
+    "第六次实验/lab6_results/sample_manifest.csv": "0b4dc36fbfa138d690b191b510a3bc4847367bb03ede6313c67f0b0cf033e2ca",
+    "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/monitoring/lab4_initial_clean.CSV": "e54ccc3d1d1d0a717297663aafef4e010c3f23408f0cc07c79de940094535498",
+    "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/monitoring/lab4_second_clean.CSV": "5a83a9b82862aa7d44c7ac5d0b849ddf851deffa01535be3e25249d446c9c922",
+    "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab1_api_resolver.CSV": "4662369abb0cdefb509ad28a7179a9fc4179415b162c5dc21b0b84064fa21040",
+    "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab1_debug_baseline.CSV": "cb95563934f060601ba1618bb370c7af0d0aa0c23a89cc1ea05cbbe4d3dc1209",
+    "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab1_runtime.CSV": "b594d7e3ea1d7c8b4c078dd236589ff078b8665c3ac11b40227f4ad8b6069ad5",
+    "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab2_compat.CSV": "3b0791b79379b900666579b3a2534972432e151b6301dc895678c4a8c502fffe",
+    "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab2_debug_baseline.CSV": "1b1d7612e6929264ad87e5dac5ebeb4cfaa6aff0c5d29fd9a9673e807a8a9d60",
+    "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab2_network.CSV": "7e4e92faff5a48414f61265c749c762c4c311c64598ec865ad4c9f62e1a755da",
+    "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab3_hollowing_debug.CSV": "001c8622f55dfb23984c0c811b10c3ecbc3b2a1d5423cc75c613c34eaf7fa831",
+    "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab3_payload_keylog.CSV": "430ea472fae8f9bb9f174b215811a5f2face182fc6adaeb334e291c907c74847",
+    "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab4_api_trace_fixed.CSV": "931bc88dd214b2510e44f9fa855a159612f769db400ed69a526e30c3c62f53a0",
+    "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab4_bare_host.CSV": "291229120219f70f8f259d6a747cc625dfd489a0bb66d969375feecae7a03ccf",
+    "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab4_network_config.CSV": "9e898a65d1a01aed882bd09b5fed930fed32335b90bb4c4d9cda369663e0405d",
+    "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement2/monitoring/r4_lab1_original.CSV": "6834db7a619b24a3ef48cf16a34eeb15de02ceabc0a36a49afdbac52d4d34cb3",
+    "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement2/monitoring/r4_lab1_WINXPSP3.CSV": "51d875beca9b5fa5fd1cd42271bdddef4e09fb1e5ee4937bc922bda509cfd883",
+    "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement2/monitoring/r4_lab3_WINXPSP3.CSV": "a2a29c075d9dfae36201b230e2843d7455319cb8dfd5b974accd37479210138d",
+    "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement3/monitoring/r4_lab1_controlled_compat.CSV": "2fb0639e3268ed0d311f0c35956252e753e5e94c7815ba1741f7f93a6c6477b0",
+    "第三次实验/虚拟机实验结果记录/lab3_tool_setup/verification/procmon_lab3.CSV": "7a7de16c128c7c9997cdd4d777955032731c2b7e5658da47f8c86c565805a2eb",
+    "第六次实验/lab6_results/native_runs/20261109_121437/lab07-01/debug_events.jsonl": "b459ac60f32ef7383c8b453e6b73a893686f092a14afc515e678340f526809d4",
+    "第六次实验/lab6_results/native_runs/20261109_121437/lab07-01/run.json": "28272016f063c8f1562fbfba8d56654cc5fdad54a7e9ee2b0a323073685b12b9",
+    "第六次实验/lab6_results/native_runs/20261109_121437/lab07-01_duplicate/debug_events.jsonl": "91770336e0751deebcb574c704c54365c15cf2535d266f67ede7586c5fa0cb50",
+    "第六次实验/lab6_results/native_runs/20261109_121437/lab07-01_duplicate/run.json": "3ccba8906ef3a3f876b6bcf8e353a4df219863d75698db86901bcbc11714837d",
+    "第六次实验/lab6_results/native_runs/20261109_121437/lab07-02/debug_events.jsonl": "fd7fa9e0dd9a35de8327b2e3a9ae31e4870b332c99dde9467470f143fc58652b",
+    "第六次实验/lab6_results/native_runs/20261109_121437/lab07-02/run.json": "0f56fd3532479b69d5701a8518e2f156e517a584acafb2a2e44b7c7daec63b08",
+    "第六次实验/lab6_results/native_runs/20261109_121437/lab07-03_dll_connect_failure/debug_events.jsonl": "7bf336f769eb48fda295d98d6bcbe49c9e143676734692d5665e8313b2916fed",
+    "第六次实验/lab6_results/native_runs/20261109_121437/lab07-03_dll_connect_failure/run.json": "d66d895e1862d9fe9009cc13392b077b48ee546121eed8ab1f61d2395c9072df",
+    "第六次实验/lab6_results/native_runs/20261109_121437/lab07-03_dll_hello/debug_events.jsonl": "d235692534af8b97ea0d8358501f3989d0e368d8dcac115b931faff263030d23",
+    "第六次实验/lab6_results/native_runs/20261109_121437/lab07-03_dll_hello/run.json": "022cca95dff3a672d2f6ecfec96d92f8eb21802774318a351b5862dbf8afa5fd",
+    "第六次实验/lab6_results/native_runs/20261109_121437/lab07-03_installer/debug_events.jsonl": "f0c56222b2887365a77fdc8e5af365860f3d3d639139ff68463853d198e12c58",
+    "第六次实验/lab6_results/native_runs/20261109_121437/lab07-03_installer/run.json": "d5b536f3215e08eaefaedf0f9436e798ddda1ab170b74bffa1cb6b99c85fb17f",
+    "第六次实验/lab6_results/native_runs/20261109_121920/installer_kernel_fixture/debug_events.jsonl": "53afff7435659aa9e7afac53cbe3a4a2d19e95806cc75711aeee13821c5d6708",
+    "第六次实验/lab6_results/native_runs/20261109_121920/installer_kernel_fixture/run.json": "93aa6c69ecf039b9ffda00c5f75067f75ada4f88d35e70abde6e099e86340e70",
+    "第六次实验/lab6_results/native_runs/20261109_121920/installer_win10_diagnostic/debug_events.jsonl": "d1d7f37ce9e8e34cf42c9d5cb78aa04efb6e912d90796eeb626b7947753d6e85",
+    "第六次实验/lab6_results/native_runs/20261109_121920/installer_win10_diagnostic/run.json": "584a675150ce08f640d7438f3c829971df85246faaed688778836e5e9540d391",
+    "第六次实验/lab6_results/native_runs/20261109_121920/lab07-01/debug_events.jsonl": "83c9b7fe07dcda0437b8a1b07b924f931018ccc4c3ac8cf9f7888a602a688d76",
+    "第六次实验/lab6_results/native_runs/20261109_121920/lab07-01/run.json": "116dae1aa518504bf8efb830bf4e912562c5c9a7677d18ec5496efe0eafe9cda",
+    "第六次实验/lab6_results/native_runs/20261109_121920/lab07-01_duplicate/debug_events.jsonl": "430fc174ab7f22bf678a2b754e4c2fefdd97d7a214d57486b4ecb47a42511837",
+    "第六次实验/lab6_results/native_runs/20261109_121920/lab07-01_duplicate/run.json": "7749193551e12db96abdfbdd41227282f1e1ae66d678b713629b1ee8d4b2b249",
+    "第五次实验/虚拟机实验结果记录/lab5_results/03_sysmon/lab5_capture.xml": "7ddac890f27cf0d18adead4d8448cb959d20d4e2fdc510f10abe82e983e320e8",
+    "第五次实验/虚拟机实验结果记录/lab5_results/03_sysmon/legacy_capture.xml": "7ddac890f27cf0d18adead4d8448cb959d20d4e2fdc510f10abe82e983e320e8",
+    "第五次实验/虚拟机实验结果记录/lab5_results/03_sysmon/appcontainer_attempts.xml": "cd1b4c6689276dc97b3c7702b2c22dce609741cb8e06cc77d1d534248650f7b8"
+  },
+  "rules": {
+    "sigma/behavior/01_wannacry_dropped_executables.yml": "bd321cc6d254dc62c3cb780c67361f07aaea9bfa974feacf379ccb35d4c19b7c",
+    "sigma/behavior/02_hrtg_beiguo_run_key.yml": "90f89ca708877b4d964093935dec50010549f1f4c845a2f02bb966712058b401",
+    "sigma/behavior/03_bug32_payload_files.yml": "435219c67dc104f7f68fd8bce5671e41a8aac5b83139f7a52c8cf3432f7f31a3",
+    "sigma/behavior/04_yhzll_syste2_run_key.yml": "a515ce49f8512676136d8342581a740bab1814aded50cdcc4cae5f3f934cbfe1",
+    "sigma/behavior/05_bossdamajor_payload_files.yml": "5614b3b55973d7de35ac5b761591c374598f420b1fea461b077d324a110f37b5",
+    "sigma/identity/sample_1_sha256_execution.yml": "e6faa7769f8bc5db7e871190500b901ef0ce56a417f3b195992f7dd23672cbee",
+    "sigma/identity/sample_2_sha256_execution.yml": "fd0c7b6bee2a0e689ba8aaceaf75c720d60066d5cf8cee4e7bca41171ad4baf7",
+    "sigma/identity/sample_3_sha256_execution.yml": "6d9dbcc5b7f5de3ef25a8427923c5f111972a611b0651400a131a247ef5c8bf5",
+    "sigma/identity/sample_4_sha256_execution.yml": "f5ac408bbc37dece1342fb3813871153fc5c255d2615813a82dddcabb8b8b3aa",
+    "sigma/identity/sample_5_sha256_execution.yml": "bc080e8d710820d57a4218df1755f6f4837118f2a15e3c73f8c21442706cb455",
+    "sigma/textbook/Lab01_01_or_07_03_copy.yml": "32c5f5b289af9c9a8489a256cef6726111ee79ca1572d5b2df86ade5378197f5",
+    "sigma/textbook/Lab01_04_or_12_04_update.yml": "8f6846509f89b9d3a0d59b361e88d04a7117fffed72110e3d910c79d743e98ed",
+    "sigma/textbook/Lab03_01_drop.yml": "4d5975d2f45d6eeabce2e388adf6b787936bf624c9116030b7d6f847d1b83a93",
+    "sigma/textbook/Lab03_01_run.yml": "df882b90bc5cf6ecc2165e1bf30c406191364749b9a69009f63d9d7b35a056fa",
+    "sigma/textbook/Lab03_02_service.yml": "23a467a1ed66904a4f51de76752e0105234f474dee368f4460d7fe8f2df2f348",
+    "sigma/textbook/Lab03_03_child.yml": "b2dd7fd077536e0ca2e42affd382a49356a008ad661cb45edca379b00f584fbf",
+    "sigma/textbook/Lab03_03_log.yml": "bc9b0b0ce7ed8f3f00b69967aeb3f69d837449240b11608e8e6efd854c6fef13",
+    "sigma/textbook/Lab03_04_config.yml": "5810b8528b498280012e3d2cc96397be0c9e22fd4c22b30ca8fe2719f832700d",
+    "sigma/textbook/Lab03_04_copy.yml": "63ca076070d128099a21e3610197592bb5a216b2e489b0fe9a6c6a97f6b5adef",
+    "sigma/textbook/Lab03_04_delete_request.yml": "0d453fb140c6ed120bbb43b5391b03f046a8ac3dc569fbc6a4049baa3f20d49c",
+    "sigma/textbook/Lab06_03_04_run.yml": "87d499e5c2dd76afbd8c81c8a5a15941222099b559248cc821314c1049888896",
+    "sigma/textbook/Lab10_01_driver.yml": "33a8736e11bf684f335c02bd20e444da9d3d4f1a3de9a240bb632e41e6864179",
+    "sigma/textbook/Lab10_02_driver.yml": "ab4442dd47dbe5160d0a7ecd16853a9943d060ccfa2156141dede28d251874e2",
+    "sigma/textbook/Lab10_03_driver.yml": "2da9d1928667069e857390f5891cad8af2cd00575d932ca3e7c868231a084ff1",
+    "sigma/textbook/Lab11_01_drop.yml": "50a08b552d1f8a7252be65cccdf9ae6ce37586381bf6ae5fbbb4faef88dbe790",
+    "sigma/textbook/Lab11_01_gina.yml": "763466a40f90741483eed2d93b24e47454de262921c9eea7667ce85871d75e44",
+    "sigma/textbook/Lab11_02_appinit.yml": "bc323d8beeedd86fafa4032e19a831def7bf89b93f14f9c8da7c87d2f2dca2a4",
+    "sigma/textbook/Lab11_02_drop.yml": "d52296113a5fb2cdd5ff76582a41f0f04b4423f818d9e081efe8e6c153c3df1c",
+    "sigma/textbook/Lab11_02_module.yml": "8a2bd72e9d1b50e007e18f5a9ed3a204efb5fe60d88537ad9b0605979beaab0b",
+    "sigma/textbook/Lab11_03_drop.yml": "3cba84d9e1719e103598f8cb68ceb59987f1f027e7801ddeddcfe9dec7bc246c",
+    "sigma/textbook/Lab11_03_harness_log.yml": "07329b6d91fe73ff637516503c038a3181912928f96d62f239f2c0a8c4824395",
+    "sigma/textbook/Lab11_03_log.yml": "2ebe907c7d60150c70d899bcedf8e142518846dd871b748ae2c5de3d280565d8",
+    "sigma/textbook/Lab14_03_file.yml": "9ce2f0bd0d2964df0e2662bc4d2c6daa0fd341cd0132f2401fc39bfd1921638a",
+    "sigma/textbook_identity/driver_load.yml": "c1f6c977f96e1f0e0859c9671f8a9d0cdc93676ceeef5409838b4728ae9cb018",
+    "sigma/textbook_identity/image_load.yml": "112f4ab643454b7d2330c38811bbde9d79fd24c235e9adfdebacaad32ea80c1e",
+    "sigma/textbook_identity/process_creation.yml": "e2fe11ecc2ec5c5486224cc366b53588d9a0bd35fbb1f968506f05edf16a7f45",
+    "native_sigma/Lab07_01_mutex.yml": "7340666a0d9db20e9414f63e3a6cee68f5d9ff612eec9d71f2bc7eb02753dd90",
+    "native_sigma/Lab07_01_service_attempt.yml": "0f42760d20b64d29246cfa05c69c53661e29e6b4f7dfd9a29c7cf8e3b16d597d",
+    "native_sigma/Lab07_02_navigation.yml": "40eeec5f54b0c4b08f66c4fc5c288cdd6a08f9ad1c0bd3b019cdec4b23d60229",
+    "native_sigma/Lab07_03_dll_connect.yml": "72206d891230b2d8429504a76f1140b9a3c9dec0574ba3cf3920f403344f915d",
+    "native_sigma/Lab07_03_fixture_copy.yml": "bae2321a307817e11af51ef5c562192662147e945e2e87ec41f63eac139da856"
+  },
+  "sources": [
+    {
+      "path": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/monitoring/lab4_initial_clean.CSV",
+      "kind": "procmon",
+      "records": 1609,
+      "eligible": 7
+    },
+    {
+      "path": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/monitoring/lab4_second_clean.CSV",
+      "kind": "procmon",
+      "records": 7178,
+      "eligible": 23
+    },
+    {
+      "path": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab1_api_resolver.CSV",
+      "kind": "procmon",
+      "records": 304,
+      "eligible": 1
+    },
+    {
+      "path": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab1_debug_baseline.CSV",
+      "kind": "procmon",
+      "records": 541,
+      "eligible": 1
+    },
+    {
+      "path": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab1_runtime.CSV",
+      "kind": "procmon",
+      "records": 1458,
+      "eligible": 3
+    },
+    {
+      "path": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab2_compat.CSV",
+      "kind": "procmon",
+      "records": 1418,
+      "eligible": 9
+    },
+    {
+      "path": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab2_debug_baseline.CSV",
+      "kind": "procmon",
+      "records": 715,
+      "eligible": 1
+    },
+    {
+      "path": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab2_network.CSV",
+      "kind": "procmon",
+      "records": 4838,
+      "eligible": 20
+    },
+    {
+      "path": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab3_hollowing_debug.CSV",
+      "kind": "procmon",
+      "records": 372,
+      "eligible": 2
+    },
+    {
+      "path": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab3_payload_keylog.CSV",
+      "kind": "procmon",
+      "records": 486,
+      "eligible": 3
+    },
+    {
+      "path": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab4_api_trace_fixed.CSV",
+      "kind": "procmon",
+      "records": 1100,
+      "eligible": 3
+    },
+    {
+      "path": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab4_bare_host.CSV",
+      "kind": "procmon",
+      "records": 1275,
+      "eligible": 7
+    },
+    {
+      "path": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab4_network_config.CSV",
+      "kind": "procmon",
+      "records": 2131,
+      "eligible": 13
+    },
+    {
+      "path": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement2/monitoring/r4_lab1_original.CSV",
+      "kind": "procmon",
+      "records": 304,
+      "eligible": 1
+    },
+    {
+      "path": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement2/monitoring/r4_lab1_WINXPSP3.CSV",
+      "kind": "procmon",
+      "records": 929,
+      "eligible": 1
+    },
+    {
+      "path": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement2/monitoring/r4_lab3_WINXPSP3.CSV",
+      "kind": "procmon",
+      "records": 1027,
+      "eligible": 2
+    },
+    {
+      "path": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement3/monitoring/r4_lab1_controlled_compat.CSV",
+      "kind": "procmon",
+      "records": 1074,
+      "eligible": 2
+    },
+    {
+      "path": "第三次实验/虚拟机实验结果记录/lab3_tool_setup/verification/procmon_lab3.CSV",
+      "kind": "procmon_control",
+      "records": 676,
+      "eligible": 2
+    },
+    {
+      "path": "第六次实验/lab6_results/native_runs/20261109_121437/lab07-01/debug_events.jsonl",
+      "kind": "native_debugger",
+      "records": 35,
+      "eligible": 1
+    },
+    {
+      "path": "第六次实验/lab6_results/native_runs/20261109_121437/lab07-01_duplicate/debug_events.jsonl",
+      "kind": "native_debugger",
+      "records": 29,
+      "eligible": 1
+    },
+    {
+      "path": "第六次实验/lab6_results/native_runs/20261109_121437/lab07-02/debug_events.jsonl",
+      "kind": "native_debugger",
+      "records": 67,
+      "eligible": 4
+    },
+    {
+      "path": "第六次实验/lab6_results/native_runs/20261109_121437/lab07-03_dll_connect_failure/debug_events.jsonl",
+      "kind": "native_debugger",
+      "records": 60,
+      "eligible": 3
+    },
+    {
+      "path": "第六次实验/lab6_results/native_runs/20261109_121437/lab07-03_dll_hello/debug_events.jsonl",
+      "kind": "native_debugger",
+      "records": 76,
+      "eligible": 7
+    },
+    {
+      "path": "第六次实验/lab6_results/native_runs/20261109_121437/lab07-03_installer/debug_events.jsonl",
+      "kind": "native_debugger",
+      "records": 30,
+      "eligible": 2
+    },
+    {
+      "path": "第六次实验/lab6_results/native_runs/20261109_121920/installer_kernel_fixture/debug_events.jsonl",
+      "kind": "native_debugger",
+      "records": 44,
+      "eligible": 3
+    },
+    {
+      "path": "第六次实验/lab6_results/native_runs/20261109_121920/installer_win10_diagnostic/debug_events.jsonl",
+      "kind": "native_debugger",
+      "records": 30,
+      "eligible": 2
+    },
+    {
+      "path": "第六次实验/lab6_results/native_runs/20261109_121920/lab07-01/debug_events.jsonl",
+      "kind": "native_debugger",
+      "records": 330,
+      "eligible": 31
+    },
+    {
+      "path": "第六次实验/lab6_results/native_runs/20261109_121920/lab07-01_duplicate/debug_events.jsonl",
+      "kind": "native_debugger",
+      "records": 29,
+      "eligible": 1
+    },
+    {
+      "path": "rules/course/evidence/lab11-event-excerpt.csv",
+      "kind": "report_excerpt",
+      "records": 6,
+      "eligible": 6
+    },
+    {
+      "path": "第五次实验/虚拟机实验结果记录/lab5_results/03_sysmon/lab5_capture.xml",
+      "kind": "sysmon",
+      "records": 4328,
+      "eligible": 1712
+    },
+    {
+      "path": "第五次实验/虚拟机实验结果记录/lab5_results/03_sysmon/appcontainer_attempts.xml",
+      "kind": "sysmon",
+      "records": 13017,
+      "eligible": 4421
+    }
+  ],
+  "hits": [
+    {
+      "source": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/monitoring/lab4_initial_clean.CSV",
+      "kind": "procmon",
+      "title": "PMA Lab03 03 child",
+      "id": "a533ee07-9423-5354-b4fd-e3532c342b2b",
+      "row": 1517,
+      "time_of_day": "11:02:39.9750185",
+      "pid": "10160",
+      "actor": "Lab03-03.exe",
+      "operation": "Process Create",
+      "target": "svchost.exe"
+    },
+    {
+      "source": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/monitoring/lab4_second_clean.CSV",
+      "kind": "procmon",
+      "title": "PMA Lab03 04 delete request",
+      "id": "6b6f6f74-7b99-5a39-b5ed-e4428e3ae5da",
+      "row": 6092,
+      "time_of_day": "11:11:18.2202101",
+      "pid": "3792",
+      "actor": "Lab03-04.exe",
+      "operation": "Process Create",
+      "target": "cmd.exe"
+    },
+    {
+      "source": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/monitoring/lab4_second_clean.CSV",
+      "kind": "procmon",
+      "title": "PMA Lab03 04 copy",
+      "id": "7304dad0-cedf-58ba-82ae-37a5b06d57df",
+      "row": 6896,
+      "time_of_day": "11:11:20.5853585",
+      "pid": "11764",
+      "actor": "Lab03-04.exe",
+      "operation": "CreateFile",
+      "target": "Lab03-04.exe"
+    },
+    {
+      "source": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/monitoring/lab4_second_clean.CSV",
+      "kind": "procmon",
+      "title": "PMA Lab03 04 config",
+      "id": "8404781f-0484-5cc7-bdf2-21566316c436",
+      "row": 6944,
+      "time_of_day": "11:11:20.5929979",
+      "pid": "11764",
+      "actor": "Lab03-04.exe",
+      "operation": "RegSetValue",
+      "target": "Configuration"
+    },
+    {
+      "source": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab2_compat.CSV",
+      "kind": "procmon",
+      "title": "PMA Lab03 02 service",
+      "id": "fe0cb87a-4366-54a5-8923-c578e15f2837",
+      "row": 665,
+      "time_of_day": "13:38:29.9228809",
+      "pid": "11536",
+      "actor": "rundll32.exe",
+      "operation": "RegSetValue",
+      "target": "ServiceDll"
+    },
+    {
+      "source": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab2_network.CSV",
+      "kind": "procmon",
+      "title": "PMA Lab03 02 service",
+      "id": "fe0cb87a-4366-54a5-8923-c578e15f2837",
+      "row": 666,
+      "time_of_day": "14:10:00.6496407",
+      "pid": "5868",
+      "actor": "rundll32.exe",
+      "operation": "RegSetValue",
+      "target": "ServiceDll"
+    },
+    {
+      "source": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab3_hollowing_debug.CSV",
+      "kind": "procmon",
+      "title": "PMA Lab03 03 child",
+      "id": "a533ee07-9423-5354-b4fd-e3532c342b2b",
+      "row": 307,
+      "time_of_day": "14:08:34.2350708",
+      "pid": "6864",
+      "actor": "Lab03-03.exe",
+      "operation": "Process Create",
+      "target": "svchost.exe"
+    },
+    {
+      "source": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab3_payload_keylog.CSV",
+      "kind": "procmon",
+      "title": "PMA Lab03 03 log",
+      "id": "9bed4caf-5f04-5dbe-80c3-5b2383ac7d83",
+      "row": 347,
+      "time_of_day": "14:09:19.2839575",
+      "pid": "5484",
+      "actor": "Lab03-03.exe",
+      "operation": "CreateFile",
+      "target": "practicalmalwareanalysis.log"
+    },
+    {
+      "source": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab4_api_trace_fixed.CSV",
+      "kind": "procmon",
+      "title": "PMA Lab03 04 config",
+      "id": "8404781f-0484-5cc7-bdf2-21566316c436",
+      "row": 178,
+      "time_of_day": "14:37:09.6793452",
+      "pid": "2168",
+      "actor": "Lab03-04.exe",
+      "operation": "RegSetValue",
+      "target": "Configuration"
+    },
+    {
+      "source": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab4_bare_host.CSV",
+      "kind": "procmon",
+      "title": "PMA Lab03 04 config",
+      "id": "8404781f-0484-5cc7-bdf2-21566316c436",
+      "row": 182,
+      "time_of_day": "14:22:01.9730817",
+      "pid": "6016",
+      "actor": "Lab03-04.exe",
+      "operation": "RegSetValue",
+      "target": "Configuration"
+    },
+    {
+      "source": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab4_network_config.CSV",
+      "kind": "procmon",
+      "title": "PMA Lab03 04 config",
+      "id": "8404781f-0484-5cc7-bdf2-21566316c436",
+      "row": 469,
+      "time_of_day": "14:11:38.9042141",
+      "pid": "7208",
+      "actor": "Lab03-04.exe",
+      "operation": "RegSetValue",
+      "target": "Configuration"
+    },
+    {
+      "source": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab4_network_config.CSV",
+      "kind": "procmon",
+      "title": "PMA Lab03 04 config",
+      "id": "8404781f-0484-5cc7-bdf2-21566316c436",
+      "row": 673,
+      "time_of_day": "14:11:39.1971552",
+      "pid": "6252",
+      "actor": "Lab03-04.exe",
+      "operation": "RegSetValue",
+      "target": "Configuration"
+    },
+    {
+      "source": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement/monitoring/lab4_network_config.CSV",
+      "kind": "procmon",
+      "title": "PMA Lab03 04 config",
+      "id": "8404781f-0484-5cc7-bdf2-21566316c436",
+      "row": 2099,
+      "time_of_day": "14:12:02.8252261",
+      "pid": "5388",
+      "actor": "Lab03-04.exe",
+      "operation": "RegSetValue",
+      "target": "Configuration"
+    },
+    {
+      "source": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement2/monitoring/r4_lab3_WINXPSP3.CSV",
+      "kind": "procmon",
+      "title": "PMA Lab03 03 child",
+      "id": "a533ee07-9423-5354-b4fd-e3532c342b2b",
+      "row": 864,
+      "time_of_day": "15:30:14.7444777",
+      "pid": "11684",
+      "actor": "Lab03-03.exe",
+      "operation": "Process Create",
+      "target": "svchost.exe"
+    },
+    {
+      "source": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement3/monitoring/r4_lab1_controlled_compat.CSV",
+      "kind": "procmon",
+      "title": "PMA Lab03 01 drop",
+      "id": "c21085ce-2f64-59da-b839-797e5b78266a",
+      "row": 308,
+      "time_of_day": "15:38:52.0838514",
+      "pid": "3100",
+      "actor": "Lab03-01.exe",
+      "operation": "CreateFile",
+      "target": "vmx32to64.exe"
+    },
+    {
+      "source": "第四次实验/虚拟机实验结果记录/lab4_dynamic_results/supplement3/monitoring/r4_lab1_controlled_compat.CSV",
+      "kind": "procmon",
+      "title": "PMA Lab03 01 run",
+      "id": "338a884d-5ca9-54c3-8d39-038950026765",
+      "row": 316,
+      "time_of_day": "15:38:52.0845687",
+      "pid": "3100",
+      "actor": "Lab03-01.exe",
+      "operation": "RegSetValue",
+      "target": "VideoDriver"
+    },
+    {
+      "source": "第六次实验/lab6_results/native_runs/20261109_121437/lab07-01_duplicate/debug_events.jsonl",
+      "kind": "native_debugger",
+      "title": "PMA Lab07 01 mutex handle",
+      "id": "935efc5a-aadb-4f47-843d-45d099bc64de",
+      "pid": 12484,
+      "actor": "Lab07_01.exe",
+      "call": 24,
+      "returned": 26,
+      "time": "2026-11-09T12:14:38.651797+08:00",
+      "api": "OpenMutexA",
+      "result": 324,
+      "error_if_failed": null
+    },
+    {
+      "source": "第六次实验/lab6_results/native_runs/20261109_121437/lab07-02/debug_events.jsonl",
+      "kind": "native_debugger",
+      "title": "PMA Lab07 02 navigation",
+      "id": "f951b43d-1458-5ea4-a8ae-b8e53a1d2b04",
+      "pid": 6940,
+      "actor": "Lab07-02.exe",
+      "call": 56,
+      "returned": 58,
+      "time": "2026-11-09T12:14:40.126579+08:00",
+      "api": "IWebBrowser2::Navigate",
+      "result": 0,
+      "error_if_failed": null
+    },
+    {
+      "source": "第六次实验/lab6_results/native_runs/20261109_121437/lab07-03_dll_hello/debug_events.jsonl",
+      "kind": "native_debugger",
+      "title": "PMA Lab07 03 dll connect",
+      "id": "21d75cc1-c812-5338-95f1-6904aaed6dec",
+      "pid": 3772,
+      "actor": "rundll32.exe",
+      "call": 53,
+      "returned": 55,
+      "time": "2026-11-09T12:14:43.707798+08:00",
+      "api": "connect",
+      "result": 0,
+      "error_if_failed": null
+    },
+    {
+      "source": "第六次实验/lab6_results/native_runs/20261109_121920/installer_kernel_fixture/debug_events.jsonl",
+      "kind": "native_debugger",
+      "title": "PMA Lab07 03 fixture copy",
+      "id": "e38884f6-f15c-552c-a820-6f022fc31887",
+      "pid": 3132,
+      "actor": "Lab07-03.exe",
+      "call": 30,
+      "returned": 39,
+      "time": "2026-11-09T12:19:31.467389+08:00",
+      "api": "CopyFileA",
+      "result": 1,
+      "error_if_failed": null
+    },
+    {
+      "source": "第六次实验/lab6_results/native_runs/20261109_121920/lab07-01/debug_events.jsonl",
+      "kind": "native_debugger",
+      "title": "PMA Lab07 01 mutex handle",
+      "id": "935efc5a-aadb-4f47-843d-45d099bc64de",
+      "pid": 6036,
+      "actor": "Lab07_01.exe",
+      "call": 29,
+      "returned": 32,
+      "time": "2026-11-09T12:19:21.444462+08:00",
+      "api": "CreateMutexA",
+      "result": 360,
+      "error_if_failed": null
+    },
+    {
+      "source": "第六次实验/lab6_results/native_runs/20261109_121920/lab07-01/debug_events.jsonl",
+      "kind": "native_debugger",
+      "title": "PMA Lab07 01 service attempt",
+      "id": "1684f9bb-5b6f-5cac-9074-13bd048bea38",
+      "pid": 6036,
+      "actor": "Lab07_01.exe",
+      "call": 38,
+      "returned": 41,
+      "time": "2026-11-09T12:19:21.449454+08:00",
+      "api": "CreateServiceA",
+      "result": 0,
+      "error_if_failed": 6
+    },
+    {
+      "source": "第六次实验/lab6_results/native_runs/20261109_121920/lab07-01_duplicate/debug_events.jsonl",
+      "kind": "native_debugger",
+      "title": "PMA Lab07 01 mutex handle",
+      "id": "935efc5a-aadb-4f47-843d-45d099bc64de",
+      "pid": 4116,
+      "actor": "Lab07_01.exe",
+      "call": 24,
+      "returned": 26,
+      "time": "2026-11-09T12:19:21.415008+08:00",
+      "api": "OpenMutexA",
+      "result": 316,
+      "error_if_failed": null
+    },
+    {
+      "source": "rules/course/evidence/lab11-event-excerpt.csv",
+      "kind": "report_excerpt",
+      "title": "PMA Lab11 03 harness log",
+      "id": "d7603426-957b-50da-baae-82bd0bff9505",
+      "record": "3089505",
+      "pid": "12892",
+      "actor": "dllloadharness.exe",
+      "target": "kernel64x.dll",
+      "time_of_day": "14:49:24.595"
+    },
+    {
+      "source": "第五次实验/虚拟机实验结果记录/lab5_results/03_sysmon/lab5_capture.xml",
+      "kind": "sysmon",
+      "title": "1-WannaCrypt0r Exact SHA256 Process Execution",
+      "id": "47cecc58-86ba-50a4-a751-3d0a02d57df5",
+      "record": "32009",
+      "event_id": 1
+    },
+    {
+      "source": "第五次实验/虚拟机实验结果记录/lab5_results/03_sysmon/lab5_capture.xml",
+      "kind": "sysmon",
+      "title": "WannaCry Associated Dropped Executable Names",
+      "id": "0e6579db-aa8c-5b52-84e2-f1c56f1e053a",
+      "record": "32081",
+      "event_id": 11
+    },
+    {
+      "source": "第五次实验/虚拟机实验结果记录/lab5_results/03_sysmon/lab5_capture.xml",
+      "kind": "sysmon",
+      "title": "WannaCry Associated Dropped Executable Names",
+      "id": "0e6579db-aa8c-5b52-84e2-f1c56f1e053a",
+      "record": "32082",
+      "event_id": 11
+    },
+    {
+      "source": "第五次实验/虚拟机实验结果记录/lab5_results/03_sysmon/lab5_capture.xml",
+      "kind": "sysmon",
+      "title": "2-hrtg Exact SHA256 Process Execution",
+      "id": "fb9fbcc1-eccb-5ed2-a801-20260c3d0fcc",
+      "record": "32767",
+      "event_id": 1
+    },
+    {
+      "source": "第五次实验/虚拟机实验结果记录/lab5_results/03_sysmon/lab5_capture.xml",
+      "kind": "sysmon",
+      "title": "3-BUG32 Exact SHA256 Process Execution",
+      "id": "8958fa93-56fb-5c97-912a-fa4aed820381",
+      "record": "33355",
+      "event_id": 1
+    },
+    {
+      "source": "第五次实验/虚拟机实验结果记录/lab5_results/03_sysmon/lab5_capture.xml",
+      "kind": "sysmon",
+      "title": "4-yhzll Exact SHA256 Process Execution",
+      "id": "e485be0e-d6e2-585d-a5e2-926c2f9188a7",
+      "record": "33605",
+      "event_id": 1
+    },
+    {
+      "source": "第五次实验/虚拟机实验结果记录/lab5_results/03_sysmon/lab5_capture.xml",
+      "kind": "sysmon",
+      "title": "5-BossDaMajor Exact SHA256 Process Execution",
+      "id": "fe5f9ef9-4260-5049-b026-cd22bd82349c",
+      "record": "35376",
+      "event_id": 1
+    }
+  ],
+  "controls": [
+    {
+      "source": "第六次实验/lab6_results/native_runs/20261109_121437/lab07-03_dll_connect_failure/debug_events.jsonl",
+      "returned": 55,
+      "error": 10061,
+      "matched": false
+    }
+  ],
+  "inventory_sha256": "8a6828084fb7260d8620f2378e693896d2c5514ffe501ab5196214ca9204cda0",
+  "excerpt_sha256": "390558159d3174c42324903421fa11e2b0734f0e5a4fe59eb296b454cea6422c",
+  "duplicate_xml": [
+    "lab5_capture.xml",
+    "legacy_capture.xml"
+  ],
+  "counts": {
+    "PMA Lab03 03 child": 3,
+    "PMA Lab03 04 delete request": 1,
+    "PMA Lab03 04 copy": 1,
+    "PMA Lab03 04 config": 6,
+    "PMA Lab03 02 service": 2,
+    "PMA Lab03 03 log": 1,
+    "PMA Lab03 01 drop": 1,
+    "PMA Lab03 01 run": 1,
+    "PMA Lab07 01 mutex handle": 3,
+    "PMA Lab07 02 navigation": 1,
+    "PMA Lab07 03 dll connect": 1,
+    "PMA Lab07 03 fixture copy": 1,
+    "PMA Lab07 01 service attempt": 1,
+    "PMA Lab11 03 harness log": 1,
+    "1-WannaCrypt0r Exact SHA256 Process Execution": 1,
+    "WannaCry Associated Dropped Executable Names": 2,
+    "2-hrtg Exact SHA256 Process Execution": 1,
+    "3-BUG32 Exact SHA256 Process Execution": 1,
+    "4-yhzll Exact SHA256 Process Execution": 1,
+    "5-BossDaMajor Exact SHA256 Process Execution": 1
+  },
+  "code": {
+    "src/peguard/course_replay.py": "d56526458c772e015ac1a5e3e0f5b648f4c94e1007265f3e8bd2745a211c416f",
+    "src/peguard/sigma_events.py": "154bab120f8f1bd9aca766a0e8eba4e009a0794e66b5224de2139f33be14158d",
+    "scripts/replay-textbook-sigma.py": "0f79f3a991b1cadb96b3e00cae4c9ea63f9681772380f2d66157f5dea19c0c33"
+  }
+}

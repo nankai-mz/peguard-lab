@@ -1,0 +1,19 @@
+title: PMA Lab11 03 log
+id: b699e2ee-a0d9-54e0-9653-710717270fd8
+status: experimental
+description: Experiment 8. Target in a system directory. Check who wrote it; a filename
+  is not evidence of service activation.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection:
+    TargetFilename|endswith:
+    - \System32\kernel64x.dll
+    - \SysWOW64\kernel64x.dll
+  condition: selection
+falsepositives:
+- Controlled training, renamed files or a coincidentally matching artifact. Verify
+  origin.
+level: medium

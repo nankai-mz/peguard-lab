@@ -1,0 +1,21 @@
+title: PMA Lab06 03 04 run
+id: 10fadbf2-be66-5b09-aa7f-44cc0876b4a4
+status: experimental
+description: Static hypothesis from the corresponding textbook YARA indicators. No
+  native observation claimed.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection:
+    Image|endswith:
+    - \Lab06-03.exe
+    - \Lab06-04.exe
+    TargetObject|contains: \Microsoft\Windows\CurrentVersion\Run\
+    Details: C:\Temp\cc.exe
+  condition: selection
+falsepositives:
+- Controlled training, renamed files or a coincidentally matching artifact. Verify
+  origin.
+level: medium

@@ -11,7 +11,7 @@ from typing import Optional
 
 @dataclass
 class EvidenceItem:
-    engine: str  # "sha256", "yara", "ai_ember", "ssdeep", "tlsh", "sigma"
+    engine: str  # "sha256", "yara", "ember2024", "ssdeep", "tlsh", "sigma"
     indicator: str
     level: str  # "critical", "high", "medium", "low", "info"
     description: str
@@ -97,7 +97,7 @@ class DecisionEngine:
             if ai_score >= self.ai_threshold:
                 has_high_ai = True
                 evidence.append(EvidenceItem(
-                    engine="ai_ember",
+                    engine="ember2024",
                     indicator=f"score={ai_score:.4f}",
                     level="high" if ai_score >= 0.9 else "medium",
                     description=f"EMBER2024 PE ML score {ai_score:.4f} exceeded threshold ({self.ai_threshold:.4f})",
@@ -191,7 +191,7 @@ class DecisionEngine:
                 severity="high" if has_high_rule else ("medium" if base_score >= 0.7 else "low"),
                 summary_reason="Suspicious patterns detected; heuristic/rule or model hit recorded.",
                 evidence_items=evidence,
-                action_recommendation="quarantine" if has_high_rule else "review",
+                action_recommendation="review",
             )
 
         # Clean / No Detection

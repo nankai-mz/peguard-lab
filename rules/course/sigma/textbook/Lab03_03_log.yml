@@ -1,0 +1,18 @@
+title: PMA Lab03 03 log
+id: 9bed4caf-5f04-5dbe-80c3-5b2383ac7d83
+status: experimental
+description: Experiment 4 extracted payload in a controlled run, not the original
+  process chain.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection:
+    Image|endswith: \Lab03-03.exe
+    TargetFilename|endswith: \practicalmalwareanalysis.log
+  condition: selection
+falsepositives:
+- Controlled training, renamed files or a coincidentally matching artifact. Verify
+  origin.
+level: medium

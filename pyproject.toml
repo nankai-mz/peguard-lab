@@ -15,6 +15,7 @@ ai = ["pefile>=2024.8.26", "lightgbm>=4,<5", "numpy>=1.26"]
 fuzzy = ["py-tlsh>=5,<6", "ssdeep-wheel>=3.4.1; sys_platform == 'win32'", "ssdeep>=3.4; sys_platform != 'win32'"]
 dynamic = ["pysigma>=1.5,<2"]
 ui = ["PySide6>=6.8,<7"]
+desktop = ["peguard-lab[rules,fuzzy,dynamic,ui]"]
 
 [project.scripts]
 peguard = "peguard.cli:main"

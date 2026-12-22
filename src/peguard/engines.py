@@ -50,6 +50,9 @@ def build_scanner(hash_db_path, yara_paths, fuzzy_db_path, ai_model_path):
     if not selected:
         raise ValueError("No detection engine selected")
     loaded = {name: load_engine(name, paths) for name, paths in selected.items()}
+    if not (loaded.get("sha256") or loaded.get("yara") or loaded.get("ai")
+            or getattr(loaded.get("fuzzy"), "signatures", None)):
+        raise ValueError("Selected signature databases are empty")
     scanner = Scanner(hash_db=loaded.get("sha256"), yara_rules=loaded.get("yara"),
                       fuzzy_db=loaded.get("fuzzy"), ai_model=loaded.get("ai"))
     return scanner, ["ember2024" if name == "ai" else name for name in loaded]

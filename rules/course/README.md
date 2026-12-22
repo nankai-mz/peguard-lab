@@ -14,6 +14,10 @@
 | `yara/chapter11.yar` 至 `yara/chapter21.yar` | 来宾原件静态取证 | 33 条规则，对应剩余 32 个 x86 PE 和 1 个 x64 PE |
 | `yara/textbook_identity.yar` | 来宾回传的 `textbook-inventory.jsonl`，由 `scripts/build-textbook-identity-rules.py` 生成 | 教材清单的 68 个不同 SHA-256、72 个文件标识，含未通过 PE 校验的 8 个条目。用于教材身份核对 |
 | `yara/real_lab5.yar` | 实验五 `01_static/rule_evidence.json` 与 `interesting_strings.json` | hrtg、BUG32、yhzll、BossDaMajor 的实验性 x86 PE 静态特征组合，需显式加载 |
+| `sigma/textbook/` | 教材实验一、四、八及静态证据 | 23 条行为规则，含待验证假设 |
+| `sigma/textbook_identity/` | textbook-inventory.jsonl | 61 条摘要规则，按 EXE、DLL、SYS 分配到事件 1、7、6 |
+| `native_sigma/` | 实验六原生调试器 | 5 条独立 API 规则，仅由专用脚本读取 |
+| [evidence/](evidence/) | [回放说明](../../教材Sigma规则与行为验证.md) | 逐样本状态、事件摘要与原始档案定位 |
 | `sigma/identity/` | 实验五 `02_sigma/sample_hash/`，五个文件原样收入 | Sysmon ID 1 中的五个精确样本 SHA-256 识别规则 |
 | `sigma/behavior/` | 实验五 `02_sigma/behavior/`，五个文件原样收入 | 三条 Sysmon ID 11 文件创建规则，两条 ID 13 注册表值写入规则 |
 
@@ -25,7 +29,7 @@
 
 教材身份规则要求文件长度与完整 SHA-256 一致，并通过 `audit-course-corpus.py` 的两个 `--textbook-identity-*` 参数显式启用。来宾报告中 72/72 个目录条目、68/68 个不同 SHA-256 均匹配，包含现有解析器归为 `non_pe` 的 8 个条目，额外条目为 0。结果用于核对课程清单和文件版本。变种覆盖、恶意性判定和行为检测仍由各自的实验记录支持。
 
-第 5、6 章的五个原件各命中对应规则，本次 21 个教材复测条目中无新规则交叉命中。Lab06-01 的结构与导入组合标为低置信度。Lab06-03 和 Lab06-04 共享字符串与导入特征，实测的 PE 头偏移区分了两个教材构建。`Lab18_05.exe` 具有 x86 PE32 头，`e_lfanew=0x10`，PE 头与 DOS 头重叠。`pefile` 接受该头部，PEGuard 的现有格式门槛拒绝该文件，Windows 加载行为尚未测试。 [来宾静态取证](../../results/course-rules-2026-11-30/guest-chapter5-6-feature-evidence-reported.json)
+第 5、6 章的五个原件各命中对应规则，本次 21 个教材复测条目中无新规则交叉命中。Lab06-01 的结构与导入组合标为低置信度。Lab06-03 和 Lab06-04 共享字符串与导入特征，实测的 PE 头偏移区分了两个教材构建。`Lab18_05.exe` 具有 x86 PE32 头，`e_lfanew=0x10`，PE 头与 DOS 头重叠。`pefile` 接受该头部，原版 PEGuard 的格式门槛拒绝该文件，修订后已通过重叠头夹具测试，Windows 加载行为尚未测试。 [来宾静态取证](../../results/course-rules-2026-11-30/guest-chapter5-6-feature-evidence-reported.json)
 
 第 9、10 章的 10 个原件均命中预期规则。第 9 章配套 DLL 的命中用于识别课程组件。第 10 章的 EXE 与驱动分别按各自的导入和字符串特征识别。`Lab10-03.exe` 也命中既有的第 7 章浏览器页面规则，与来宾静态取证中的共享特征相符。 [来宾规则复测](../../results/course-rules-2026-11-30/guest-chapter9-10-rule-retest-reported.json)
 

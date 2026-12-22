@@ -235,12 +235,17 @@ class QuarantineManager:
                 metadata = record.as_dict()
                 metadata.pop("vault_file")
                 meta = json.dumps(metadata).encode("utf-8")
-                with vault.open("xb") as stream:
-                    stream.write(MAGIC_HEADER + len(meta).to_bytes(4, "big") + meta + _xor_transform(raw))
-                    stream.flush()
-                    os.fsync(stream.fileno())
-                self._read_payload(record)
-                self._save_records([*records, record])
+                stream = vault.open("xb")
+                try:
+                    with stream:
+                        stream.write(MAGIC_HEADER + len(meta).to_bytes(4, "big") + meta + _xor_transform(raw))
+                        stream.flush()
+                        os.fsync(stream.fileno())
+                    self._read_payload(record)
+                    self._save_records([*records, record])
+                except Exception:
+                    vault.unlink(missing_ok=True)
+                    raise
                 self._load_records()
                 if delete_original:
                     try:

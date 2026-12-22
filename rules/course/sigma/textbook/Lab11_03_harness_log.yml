@@ -1,0 +1,18 @@
+title: PMA Lab11 03 harness log
+id: d7603426-957b-50da-baae-82bd0bff9505
+status: experimental
+description: Controlled component test only. Source is the archived Experiment 8 event
+  excerpt. Not service execution.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection:
+    Image|endswith: \dllloadharness.exe
+    TargetFilename|endswith: \kernel64x.dll
+  condition: selection
+falsepositives:
+- Controlled training, renamed files or a coincidentally matching artifact. Verify
+  origin.
+level: informational

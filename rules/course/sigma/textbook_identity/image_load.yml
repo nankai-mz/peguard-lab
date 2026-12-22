@@ -1,0 +1,229 @@
+title: PMA identity Lab12-01.dll
+id: cdf0762a-b524-530c-9dbe-bad7bc8e09ce
+status: experimental
+description: Exact textbook inventory marker in Sysmon Hashes. This does not establish
+  behavior or intent.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: image_load
+detection:
+  exact:
+    Hashes: SHA256=0ea89a83b84b8d20e259bacb6b0d1b176c8327f097c54749ae832981f2a0095a
+  first:
+    Hashes|startswith: SHA256=0ea89a83b84b8d20e259bacb6b0d1b176c8327f097c54749ae832981f2a0095a,
+  middle:
+    Hashes|contains: ',SHA256=0ea89a83b84b8d20e259bacb6b0d1b176c8327f097c54749ae832981f2a0095a,'
+  last:
+    Hashes|endswith: ',SHA256=0ea89a83b84b8d20e259bacb6b0d1b176c8327f097c54749ae832981f2a0095a'
+  condition: exact or first or middle or last
+falsepositives:
+- Authorized course analysis of the same file.
+level: informational
+---
+title: PMA identity DLL3.dll
+id: 2417bcf1-0b86-53d5-b6eb-a5a43fc677d7
+status: experimental
+description: Exact textbook inventory marker in Sysmon Hashes. This does not establish
+  behavior or intent.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: image_load
+detection:
+  exact:
+    Hashes: SHA256=2ec8e8f63f298da249268cb6ea347934d200ed75c06886f4f310f4e14d6ebecc
+  first:
+    Hashes|startswith: SHA256=2ec8e8f63f298da249268cb6ea347934d200ed75c06886f4f310f4e14d6ebecc,
+  middle:
+    Hashes|contains: ',SHA256=2ec8e8f63f298da249268cb6ea347934d200ed75c06886f4f310f4e14d6ebecc,'
+  last:
+    Hashes|endswith: ',SHA256=2ec8e8f63f298da249268cb6ea347934d200ed75c06886f4f310f4e14d6ebecc'
+  condition: exact or first or middle or last
+falsepositives:
+- Authorized course analysis of the same file.
+level: informational
+---
+title: PMA identity DLL1.dll
+id: 306f4650-2075-5056-8c9d-10fc2253280c
+status: experimental
+description: Exact textbook inventory marker in Sysmon Hashes. This does not establish
+  behavior or intent.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: image_load
+detection:
+  exact:
+    Hashes: SHA256=5ac89a17fc6225416cde2c3935c277fa9b9db51f5690285e7d565d04719abdce
+  first:
+    Hashes|startswith: SHA256=5ac89a17fc6225416cde2c3935c277fa9b9db51f5690285e7d565d04719abdce,
+  middle:
+    Hashes|contains: ',SHA256=5ac89a17fc6225416cde2c3935c277fa9b9db51f5690285e7d565d04719abdce,'
+  last:
+    Hashes|endswith: ',SHA256=5ac89a17fc6225416cde2c3935c277fa9b9db51f5690285e7d565d04719abdce'
+  condition: exact or first or middle or last
+falsepositives:
+- Authorized course analysis of the same file.
+level: informational
+---
+title: PMA identity Lab03-02.dll
+id: 5f3284c4-d0d2-50d7-bef0-64e5420a011e
+status: experimental
+description: Exact textbook inventory marker in Sysmon Hashes. This does not establish
+  behavior or intent.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: image_load
+detection:
+  exact:
+    Hashes: SHA256=5eced7367ed63354b4ed5c556e2363514293f614c2c2eb187273381b2ef5f0f9
+  first:
+    Hashes|startswith: SHA256=5eced7367ed63354b4ed5c556e2363514293f614c2c2eb187273381b2ef5f0f9,
+  middle:
+    Hashes|contains: ',SHA256=5eced7367ed63354b4ed5c556e2363514293f614c2c2eb187273381b2ef5f0f9,'
+  last:
+    Hashes|endswith: ',SHA256=5eced7367ed63354b4ed5c556e2363514293f614c2c2eb187273381b2ef5f0f9'
+  condition: exact or first or middle or last
+falsepositives:
+- Authorized course analysis of the same file.
+level: informational
+---
+title: PMA identity Lab17-02.dll
+id: c4f166ee-bc45-5c41-bf26-6f79bcea446e
+status: experimental
+description: Exact textbook inventory marker in Sysmon Hashes. This does not establish
+  behavior or intent.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: image_load
+detection:
+  exact:
+    Hashes: SHA256=7f26bcad404867f92ee0f3de9257758132b2ea06884f436e7900e820ddd6646a
+  first:
+    Hashes|startswith: SHA256=7f26bcad404867f92ee0f3de9257758132b2ea06884f436e7900e820ddd6646a,
+  middle:
+    Hashes|contains: ',SHA256=7f26bcad404867f92ee0f3de9257758132b2ea06884f436e7900e820ddd6646a,'
+  last:
+    Hashes|endswith: ',SHA256=7f26bcad404867f92ee0f3de9257758132b2ea06884f436e7900e820ddd6646a'
+  condition: exact or first or middle or last
+falsepositives:
+- Authorized course analysis of the same file.
+level: informational
+---
+title: PMA identity DLL2.dll
+id: a6b7d9f2-63bb-5768-ab69-8f7b473cee76
+status: experimental
+description: Exact textbook inventory marker in Sysmon Hashes. This does not establish
+  behavior or intent.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: image_load
+detection:
+  exact:
+    Hashes: SHA256=9151b583754221ae1bf764d24edfd7c3a4c0377b4118d4d0e13615124059de8c
+  first:
+    Hashes|startswith: SHA256=9151b583754221ae1bf764d24edfd7c3a4c0377b4118d4d0e13615124059de8c,
+  middle:
+    Hashes|contains: ',SHA256=9151b583754221ae1bf764d24edfd7c3a4c0377b4118d4d0e13615124059de8c,'
+  last:
+    Hashes|endswith: ',SHA256=9151b583754221ae1bf764d24edfd7c3a4c0377b4118d4d0e13615124059de8c'
+  condition: exact or first or middle or last
+falsepositives:
+- Authorized course analysis of the same file.
+level: informational
+---
+title: PMA identity Lab11-02.dll
+id: 2f8531eb-ee6a-54d8-8948-cd9f4c6d0989
+status: experimental
+description: Exact textbook inventory marker in Sysmon Hashes. This does not establish
+  behavior or intent.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: image_load
+detection:
+  exact:
+    Hashes: SHA256=df899256c4a9fc0e550c62b84ab9cb8acd8d18683f0a41c98ba83f0487d4766e
+  first:
+    Hashes|startswith: SHA256=df899256c4a9fc0e550c62b84ab9cb8acd8d18683f0a41c98ba83f0487d4766e,
+  middle:
+    Hashes|contains: ',SHA256=df899256c4a9fc0e550c62b84ab9cb8acd8d18683f0a41c98ba83f0487d4766e,'
+  last:
+    Hashes|endswith: ',SHA256=df899256c4a9fc0e550c62b84ab9cb8acd8d18683f0a41c98ba83f0487d4766e'
+  condition: exact or first or middle or last
+falsepositives:
+- Authorized course analysis of the same file.
+level: informational
+---
+title: PMA identity Lab05-01.dll
+id: 069895ae-fd70-5355-a0c8-36f0399feb1c
+status: experimental
+description: Exact textbook inventory marker in Sysmon Hashes. This does not establish
+  behavior or intent.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: image_load
+detection:
+  exact:
+    Hashes: SHA256=eb1079bdd96bc9cc19c38b76342113a09666aad47518ff1a7536eebff8aadb4a
+  first:
+    Hashes|startswith: SHA256=eb1079bdd96bc9cc19c38b76342113a09666aad47518ff1a7536eebff8aadb4a,
+  middle:
+    Hashes|contains: ',SHA256=eb1079bdd96bc9cc19c38b76342113a09666aad47518ff1a7536eebff8aadb4a,'
+  last:
+    Hashes|endswith: ',SHA256=eb1079bdd96bc9cc19c38b76342113a09666aad47518ff1a7536eebff8aadb4a'
+  condition: exact or first or middle or last
+falsepositives:
+- Authorized course analysis of the same file.
+level: informational
+---
+title: PMA identity Lab11-03.dll
+id: f54d4c61-a7b3-5ebe-a735-ac40680ec863
+status: experimental
+description: Exact textbook inventory marker in Sysmon Hashes. This does not establish
+  behavior or intent.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: image_load
+detection:
+  exact:
+    Hashes: SHA256=f11fa868ac3dee1e5fbd985fe15ba6d34c7ec0abb47babe0d34a35514c49c86a
+  first:
+    Hashes|startswith: SHA256=f11fa868ac3dee1e5fbd985fe15ba6d34c7ec0abb47babe0d34a35514c49c86a,
+  middle:
+    Hashes|contains: ',SHA256=f11fa868ac3dee1e5fbd985fe15ba6d34c7ec0abb47babe0d34a35514c49c86a,'
+  last:
+    Hashes|endswith: ',SHA256=f11fa868ac3dee1e5fbd985fe15ba6d34c7ec0abb47babe0d34a35514c49c86a'
+  condition: exact or first or middle or last
+falsepositives:
+- Authorized course analysis of the same file.
+level: informational
+---
+title: PMA identity Lab01-01.dll or Lab07-03.dll
+id: 53c26b4c-4497-5d43-9306-d61a3da0d329
+status: experimental
+description: Exact textbook inventory marker in Sysmon Hashes. This does not establish
+  behavior or intent.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: image_load
+detection:
+  exact:
+    Hashes: SHA256=f50e42c8dfaab649bde0398867e930b86c2a599e8db83b8260393082268f2dba
+  first:
+    Hashes|startswith: SHA256=f50e42c8dfaab649bde0398867e930b86c2a599e8db83b8260393082268f2dba,
+  middle:
+    Hashes|contains: ',SHA256=f50e42c8dfaab649bde0398867e930b86c2a599e8db83b8260393082268f2dba,'
+  last:
+    Hashes|endswith: ',SHA256=f50e42c8dfaab649bde0398867e930b86c2a599e8db83b8260393082268f2dba'
+  condition: exact or first or middle or last
+falsepositives:
+- Authorized course analysis of the same file.
+level: informational

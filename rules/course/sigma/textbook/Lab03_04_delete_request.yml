@@ -1,0 +1,23 @@
+title: PMA Lab03 04 delete request
+id: 6b6f6f74-7b99-5a39-b5ed-e4428e3ae5da
+status: experimental
+description: Experiment 4 Procmon. Distinguish requests and changes from completed
+  deletion.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith:
+    - \System32\cmd.exe
+    - \SysWOW64\cmd.exe
+    ParentImage|endswith: \Lab03-04.exe
+    CommandLine|contains|all:
+    - '/c del '
+    - \Lab03-04.exe
+  condition: selection
+falsepositives:
+- Controlled training, renamed files or a coincidentally matching artifact. Verify
+  origin.
+level: medium

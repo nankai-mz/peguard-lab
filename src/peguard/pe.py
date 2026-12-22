@@ -29,7 +29,7 @@ def identify_pe(path: Path) -> PeInfo:
         if dos[:2] != b"MZ":
             raise InvalidPE("missing MZ signature")
         pe_offset = struct.unpack_from("<I", dos, 0x3C)[0]
-        if pe_offset < 0x40 or pe_offset > min(size - 26, 1024 * 1024):
+        if pe_offset < 4 or pe_offset > size - 26:
             raise InvalidPE("PE header offset out of bounds")
         stream.seek(pe_offset)
         header = stream.read(26)

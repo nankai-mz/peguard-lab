@@ -3,6 +3,8 @@
     Confidence: Medium / Low
 */
 
+import "pe"
+
 rule UPX_Compressed_PE {
     meta:
         description = "Detects UPX compressed executable sections"
@@ -27,11 +29,9 @@ rule Suspicious_Anti_Debug {
         severity = "medium"
         category = "evasion"
         evidence_type = "capability"
-    strings:
-        $d1 = "IsDebuggerPresent" ascii
-        $d2 = "CheckRemoteDebuggerPresent" ascii
-        $d3 = "NtQueryInformationProcess" ascii
-        $d4 = "OutputDebugStringA" ascii
     condition:
-        uint16(0) == 0x5A4D and 3 of ($d1, $d2, $d3, $d4)
+        pe.is_pe and
+        pe.imports(/kernel(32|base)\.dll/i, /^IsDebuggerPresent$/) and
+        pe.imports(/kernel(32|base)\.dll/i, /^CheckRemoteDebuggerPresent$/) and
+        pe.imports(/ntdll\.dll/i, /^NtQueryInformationProcess$/)
 }

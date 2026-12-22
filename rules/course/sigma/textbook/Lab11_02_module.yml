@@ -1,0 +1,23 @@
+title: PMA Lab11 02 module
+id: af2c7f9a-f2cb-5312-afcf-d019cd5f3e2e
+status: experimental
+description: Experiment 8 report only. Validate against the original event before
+  attribution.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: image_load
+detection:
+  selection:
+    Image|endswith:
+    - \OUTLOOK.EXE
+    - \THEBAT.EXE
+    - \MSIMN.EXE
+    ImageLoaded|endswith:
+    - \System32\spoolvxx32.dll
+    - \SysWOW64\spoolvxx32.dll
+  condition: selection
+falsepositives:
+- Controlled training, renamed files or a coincidentally matching artifact. Verify
+  origin.
+level: medium

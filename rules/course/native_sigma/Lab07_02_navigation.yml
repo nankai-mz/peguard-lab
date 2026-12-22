@@ -1,0 +1,20 @@
+title: PMA Lab07 02 navigation
+id: f951b43d-1458-5ea4-a8ae-b8e53a1d2b04
+status: experimental
+description: Experiment 6. Successful COM call with redirected URL, not an external
+  request.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: peguard_api_return
+detection:
+  selection:
+    Image|endswith: \Lab07-02.exe
+    Api: IWebBrowser2::Navigate
+    Result: 0
+    Url|endswith: /ad.html
+  condition: selection
+falsepositives:
+- Controlled training, renamed files or a coincidentally matching artifact. Verify
+  origin.
+level: medium

@@ -1,0 +1,20 @@
+title: PMA Lab10 01 driver
+id: d424ff8e-e08d-5f2d-9fae-d24b8056ed92
+status: experimental
+description: Static hypothesis from the corresponding textbook YARA indicators. No
+  native observation claimed.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection:
+    Image|endswith: \Lab10-01.exe
+    TargetFilename|endswith:
+    - \System32\Lab10-01.sys
+    - \SysWOW64\Lab10-01.sys
+  condition: selection
+falsepositives:
+- Controlled training, renamed files or a coincidentally matching artifact. Verify
+  origin.
+level: medium

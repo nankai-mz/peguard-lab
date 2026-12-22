@@ -1,0 +1,19 @@
+title: PMA Lab07 01 service attempt
+id: 1684f9bb-5b6f-5cac-9074-13bd048bea38
+status: experimental
+description: Experiment 6. Attempt only. Return value and error are retained.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: peguard_api_return
+detection:
+  selection:
+    Image|endswith: \Lab07_01.exe
+    Api: CreateServiceA
+    ServiceName: Malservice
+    StartType: 2
+  condition: selection
+falsepositives:
+- Controlled training, renamed files or a coincidentally matching artifact. Verify
+  origin.
+level: medium

@@ -81,10 +81,8 @@ def prepare_manifest(path: Path, dest: Path) -> dict[str, dict]:
 def portable_ai(item, threshold):
     score, state = item.get("ai_score"), item.get("ai_status")
     engines = {x["engine"] for x in item["evidence"]}
-    if state not in (None, "scored", "skipped_oversize"):
-        raise ValueError("unexpected AI status")
     if threshold is None:
-        if state is not None or score is not None or "ember2024" in engines:
+        if state not in (None, "disabled") or score is not None or "ember2024" in engines:
             raise ValueError("AI data without model")
         return None, "disabled"
     if state == "scored":
@@ -100,9 +98,11 @@ def portable_ai(item, threshold):
             raise ValueError("invalid oversize result")
         return None, state
     if item["status"] == "scanned":
-        if "sha256" not in engines:
+        if state not in (None, "hash_short_circuit") or "sha256" not in engines:
             raise ValueError("completed result missing AI score")
         return None, "hash_short_circuit"
+    if state not in (None, "not_scored"):
+        raise ValueError("unexpected AI status")
     return None, "not_scored"
 
 

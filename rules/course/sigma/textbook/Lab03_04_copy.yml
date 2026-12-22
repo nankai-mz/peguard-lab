@@ -1,0 +1,20 @@
+title: PMA Lab03 04 copy
+id: 7304dad0-cedf-58ba-82ae-37a5b06d57df
+status: experimental
+description: Experiment 4 Procmon. Distinguish requests and changes from completed
+  deletion.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection:
+    Image|endswith: \Lab03-04.exe
+    TargetFilename|endswith:
+    - \System32\Lab03-04.exe
+    - \SysWOW64\Lab03-04.exe
+  condition: selection
+falsepositives:
+- Controlled training, renamed files or a coincidentally matching artifact. Verify
+  origin.
+level: medium

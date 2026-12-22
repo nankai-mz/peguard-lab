@@ -1,0 +1,21 @@
+title: PMA Lab03 03 child
+id: a533ee07-9423-5354-b4fd-e3532c342b2b
+status: experimental
+description: Experiment 4 Procmon. Child creation alone does not prove process replacement.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith:
+    - \System32\svchost.exe
+    - \SysWOW64\svchost.exe
+    ParentImage|endswith:
+    - \Lab03-03.exe
+    - \Lab12-02.exe
+  condition: selection
+falsepositives:
+- Controlled training, renamed files or a coincidentally matching artifact. Verify
+  origin.
+level: medium

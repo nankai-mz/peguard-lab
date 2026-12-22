@@ -1,0 +1,7 @@
+time_of_day,event_id,record_id,pid,image_basename,target_basename
+14:48:45.377,11,3087888,8560,powershell.exe,msgina32.dll
+14:48:48.427,11,3088010,8560,powershell.exe,spoolvxx32.dll
+14:49:06.973,1,3088598,12040,outlook.exe,
+14:49:24.459,11,3089496,8560,powershell.exe,inet_epar32.dll
+14:49:24.595,11,3089505,12892,dllloadharness.exe,kernel64x.dll
+14:49:48.397,11,3090060,8560,powershell.exe,kernel64x.dll

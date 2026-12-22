@@ -1,0 +1,20 @@
+title: PMA Lab11 02 drop
+id: 70366092-44b7-5467-8d9a-f48e2accb31f
+status: experimental
+description: Experiment 8 report only. Validate against the original event before
+  attribution.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection:
+    Image|endswith: \rundll32.exe
+    TargetFilename|endswith:
+    - \System32\spoolvxx32.dll
+    - \SysWOW64\spoolvxx32.dll
+  condition: selection
+falsepositives:
+- Controlled training, renamed files or a coincidentally matching artifact. Verify
+  origin.
+level: medium

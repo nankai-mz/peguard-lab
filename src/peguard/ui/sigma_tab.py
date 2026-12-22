@@ -123,7 +123,7 @@ class SigmaTab(QWidget):
         layout.addWidget(options)
 
         controls = QHBoxLayout()
-        self.status = QLabel("支持 Sysmon 事件 1、11、13。")
+        self.status = QLabel("支持 Sysmon 事件 1、6、7、11、13。")
         self.status.setWordWrap(True)
         self.status.setTextFormat(Qt.TextFormat.PlainText)
         controls.addWidget(self.status, 1)
@@ -183,8 +183,12 @@ class SigmaTab(QWidget):
             return
         self.btn_export.setEnabled(False)
         self.model.replace([])
-        xml_path = resource_path(self.log_path.text())
-        if xml_path is None or not xml_path.is_file():
+        try:
+            xml_path = resource_path(self.log_path.text())
+            readable = xml_path.is_file()
+        except (ValueError, OSError):
+            readable = False
+        if not readable:
             self.status.setText("请选择可读取的 Sysmon XML 文件。")
             return
         rules = []

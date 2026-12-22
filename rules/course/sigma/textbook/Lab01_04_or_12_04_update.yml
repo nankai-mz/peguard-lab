@@ -1,0 +1,22 @@
+title: PMA Lab01 04 or 12 04 update
+id: cb2fa73f-c8a5-514f-88e3-9421bb9646a9
+status: experimental
+description: Static hypothesis from the corresponding textbook YARA indicators. No
+  native observation claimed.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection:
+    Image|endswith:
+    - \Lab01-04.exe
+    - \Lab12-04.exe
+    TargetFilename|endswith:
+    - \System32\wupdmgrd.exe
+    - \SysWOW64\wupdmgrd.exe
+  condition: selection
+falsepositives:
+- Controlled training, renamed files or a coincidentally matching artifact. Verify
+  origin.
+level: medium

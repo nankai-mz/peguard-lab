@@ -13,6 +13,16 @@ class ScoreExportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             portable(dict(row,evidence=[]),0.9)
 
+    def test_explicit_scan_states(self):
+        row = dict(status="scanned", evidence=[], ai_status="disabled")
+        self.assertEqual(portable(row, None), (None, "disabled"))
+        self.assertEqual(portable(dict(row, status="not_pe", ai_status="not_scored"), 0.8),
+                         (None, "not_scored"))
+        hit = dict(row, ai_status="hash_short_circuit", evidence=[dict(engine="sha256")])
+        self.assertEqual(portable(hit, 0.8), (None, "hash_short_circuit"))
+        with self.assertRaises(ValueError):
+            portable(dict(hit, evidence=[]), 0.8)
+
     def test_missing_scores(self):
         row=dict(status='scanned',evidence=[])
         self.assertEqual(portable(row,None),(None,'disabled'))

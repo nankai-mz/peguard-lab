@@ -1,0 +1,20 @@
+title: PMA Lab07 01 mutex handle
+id: 935efc5a-aadb-4f47-843d-45d099bc64de
+status: experimental
+description: Experiment 6 native return. The process obtained a handle to HGL345. No service or persistence is implied.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: peguard_api_return
+detection:
+  selection:
+    Image|endswith: '\Lab07_01.exe'
+    Api:
+      - OpenMutexA
+      - CreateMutexA
+    MutexName: HGL345
+    HandleReturned: 1
+  condition: selection
+falsepositives:
+  - A laboratory reproduction using the same object and process names
+level: medium

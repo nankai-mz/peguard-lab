@@ -1,6 +1,6 @@
 """Sysmon XML import and deliberately bounded Sigma rule evaluation.
 
-Windows process creation, file creation and registry value set rules can use
+Windows process, driver, image, file and registry event rules can use
 boolean conditions and simple field values. Unsupported rules fail at load time.
 """
 
@@ -10,7 +10,8 @@ import re
 import xml.etree.ElementTree as ET
 
 
-WINDOWS_EVENT_IDS = {"process_creation": 1, "file_event": 11, "registry_set": 13}
+WINDOWS_EVENT_IDS = {"process_creation": 1, "driver_load": 6, "image_load": 7,
+                     "file_event": 11, "registry_set": 13}
 
 
 def _tag(element) -> str:
@@ -93,7 +94,7 @@ def _predicate(node):
     if isinstance(value, SigmaString):
         if value.contains_placeholder():
             raise ValueError("Sigma placeholders require a configured backend")
-        flags = 0 if isinstance(value, SigmaCasedString) else re.IGNORECASE
+        flags = re.DOTALL if isinstance(value, SigmaCasedString) else re.DOTALL | re.IGNORECASE
         pattern = re.compile(str(value.to_regex().regexp), flags)
         return lambda fields: field in fields and pattern.fullmatch(str(fields[field])) is not None
     if isinstance(value, SigmaNumber):
@@ -106,6 +107,15 @@ def _predicate(node):
 
 
 def load_sigma_rules(paths: list[Path]) -> list[CompiledRule]:
+    return _compile_rules(paths, WINDOWS_EVENT_IDS)
+
+
+def load_debugger_rules(paths: list[Path]) -> list[CompiledRule]:
+    """Separate native call/return records from every Sysmon logsource."""
+    return _compile_rules(paths, {"peguard_api_return": -1})
+
+
+def _compile_rules(paths: list[Path], categories: dict[str, int]) -> list[CompiledRule]:
     if not paths:
         raise ValueError("at least one Sigma rule file is required")
     try:
@@ -121,7 +131,7 @@ def load_sigma_rules(paths: list[Path]) -> list[CompiledRule]:
             raise ValueError(f"Invalid Sigma rule in {path}: {exc}") from exc
         for rule in collection.rules:
             source = rule.logsource
-            event_id = WINDOWS_EVENT_IDS.get(source.category)
+            event_id = categories.get(source.category)
             if source.product != "windows" or event_id is None:
                 raise ValueError(f"unsupported Sigma logsource in {path}: {source}")
             try:

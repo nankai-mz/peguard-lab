@@ -213,10 +213,12 @@ class ScanWorker(QThread):
             summary["engines"] = engines
             self.ready_signal.emit({"engines": engines})
             candidates = []
-            for path in _paths(self.inputs, self.recursive, None):
+            warnings = []
+            for path in _paths(self.inputs, self.recursive, None, lambda exc: warnings.append(str(exc))):
                 if self.cancel_event.is_set():
                     break
                 candidates.append(path)
+            summary["walk_errors"] = warnings
             summary["total"] = len(candidates)
             for result in scanner.scan_many(candidates, workers=self.workers,
                                             cancel_event=self.cancel_event):
@@ -408,13 +410,14 @@ class MainWindow(QMainWindow):
         self.table_results.setHorizontalHeaderLabels([
             "文件名", "判定结论 (Verdict)", "风险分 (0–100)", "威胁等级", "检出原因与证据", "文件大小", "完整路径"
         ])
-        self.table_results.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeToContents)
-        self.table_results.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeToContents)
-        self.table_results.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeToContents)
-        self.table_results.horizontalHeader().setSectionResizeMode(3, QHeaderView.ResizeToContents)
-        self.table_results.horizontalHeader().setSectionResizeMode(4, QHeaderView.Stretch)
-        self.table_results.horizontalHeader().setSectionResizeMode(5, QHeaderView.ResizeToContents)
-        self.table_results.horizontalHeader().setSectionResizeMode(6, QHeaderView.Interactive)
+        header = self.table_results.horizontalHeader()
+        header.setSectionResizeMode(QHeaderView.Interactive)
+        for column, width in enumerate((155, 128, 110, 90, 250, 105, 180)):
+            self.table_results.setColumnWidth(column, width)
+        header.setSectionResizeMode(4, QHeaderView.Stretch)
+        self.alerts_only = QCheckBox("仅显示告警和未完成项")
+        self.alerts_only.toggled.connect(self._filter_results)
+        layout.addWidget(self.alerts_only)
         self.table_results.itemDoubleClicked.connect(self._show_result_details)
         layout.addWidget(self.table_results)
 
@@ -498,6 +501,9 @@ class MainWindow(QMainWindow):
         bh_layout = QVBoxLayout(box_hash)
         self.lbl_hash_status = QLabel("等待验证")
         self.edit_hash_path = QLineEdit(str(PROJECT_ROOT / "rules/hashes/malware_hashes.json"))
+        self.chk_hash = QCheckBox("启用 SHA-256 库")
+        self.chk_hash.setChecked(True)
+        bh_layout.addWidget(self.chk_hash)
         bh_layout.addWidget(self.lbl_hash_status)
         bh_layout.addWidget(self.edit_hash_path)
         grid.addWidget(box_hash, 0, 0)
@@ -521,6 +527,7 @@ class MainWindow(QMainWindow):
             "public": QCheckBox("公开规则 (Signature-Base)"),
         }
         self.yara_group_checks["builtin"].setChecked(True)
+        self.yara_group_checks["public"].setChecked(True)
         for checkbox in self.yara_group_checks.values():
             by_layout.addWidget(checkbox)
             checkbox.toggled.connect(self._refresh_engine_status)
@@ -551,12 +558,28 @@ class MainWindow(QMainWindow):
         btn_refresh = QPushButton("验证引擎资源")
         btn_refresh.clicked.connect(self._refresh_engine_status)
         layout.addWidget(btn_refresh)
-        for edit in (self.edit_hash_path, self.edit_fuzzy_path, self.edit_yara_path, self.edit_ai_path):
+        self.resource_buttons = []
+        for edit, container in ((self.edit_hash_path, bh_layout), (self.edit_fuzzy_path, bf_layout),
+                                (self.edit_yara_path, by_layout), (self.edit_ai_path, ba_layout)):
+            button = QPushButton("浏览…")
+            button.clicked.connect(lambda checked=False, target=edit: self._browse_resource(target))
+            self.resource_buttons.append(button)
+            container.addWidget(button)
             edit.editingFinished.connect(self._refresh_engine_status)
         for label in (self.lbl_hash_status, self.lbl_fuzzy_status, self.lbl_yara_status,
                       self.lbl_ai_status, self.lbl_sigma_status):
             label.setWordWrap(True)
         layout.addStretch()
+
+    def _browse_resource(self, edit):
+        if edit is self.edit_yara_path:
+            files, _ = QFileDialog.getOpenFileNames(self, "选择附加规则", "", "YARA (*.yar *.yara)")
+            value = ";".join(files)
+        else:
+            value, _ = QFileDialog.getOpenFileName(self, "选择引擎资源")
+        if value:
+            edit.setText(value)
+            self._refresh_engine_status()
 
     def _build_history_tab(self):
         layout = QVBoxLayout(self.tab_history)
@@ -622,7 +645,7 @@ class MainWindow(QMainWindow):
             return
 
         try:
-            hash_db = resource_path(self.edit_hash_path.text())
+            hash_db = resource_path(self.edit_hash_path.text()) if self.chk_hash.isChecked() else None
             fuzzy_db = resource_path(self.edit_fuzzy_path.text()) if self.chk_fuzzy.isChecked() else None
             ai_path = resource_path(self.edit_ai_path.text()) if self.chk_ai.isChecked() else None
             yara_list = self._selected_yara_paths() if self.chk_yara.isChecked() else []
@@ -672,7 +695,7 @@ class MainWindow(QMainWindow):
         for widget in (self.path_edit, self.edit_hash_path, self.edit_fuzzy_path,
                        self.edit_yara_path, self.edit_ai_path, self.chk_recursive,
                        self.chk_fuzzy, self.chk_yara, self.chk_ai, self.chk_auto_quarantine,
-                       self.btn_clear_results, *self.yara_group_checks.values()):
+                       self.btn_clear_results, self.chk_hash, *self.resource_buttons, *self.yara_group_checks.values()):
             widget.setEnabled(enabled)
         self.btn_export_results.setEnabled(enabled and bool(self.current_threats))
 
@@ -754,12 +777,17 @@ class MainWindow(QMainWindow):
         self.lbl_metric_suspicious.setText(f"可疑样本: {data['suspicious']}")
         self.lbl_metric_clean.setText(f"未检出: {data['clean']}")
 
+    def _filter_results(self, enabled):
+        for row, item in enumerate(self.current_threats):
+            self.table_results.setRowHidden(row, enabled and item.get("verdict") == "no_detection")
+
     def _on_item_scanned(self, item: dict):
         self.current_threats.append(item)
         verdict = item.get("verdict", "unknown")
 
         row = self.table_results.rowCount()
         self.table_results.insertRow(row)
+        self.table_results.setRowHidden(row, self.alerts_only.isChecked() and verdict == "no_detection")
 
         path_obj = Path(item["path"])
         name_item = QTableWidgetItem(path_obj.name)
@@ -814,10 +842,11 @@ class MainWindow(QMainWindow):
             except Exception as exc:
                 item["quarantine_error"] = str(exc)
                 reason_item.setText(f"{reason}; 隔离失败：{exc}")
-                QMessageBox.warning(self, "自动隔离失败", f"{item['path']}\n{exc}")
 
     @staticmethod
     def _result_reason(item):
+        if item.get("status") == "partial_scan":
+            return "部分扫描（AI 超限）：" + (item.get("summary_reason") or "未完成判定")
         if item.get("status") == "scanned":
             return item.get("summary_reason") or "未命中规则"
         return f"{item.get('status', 'unknown')}：{item.get('error') or '扫描未完成'}"
@@ -835,12 +864,20 @@ class MainWindow(QMainWindow):
         self.lbl_current_file.setText(
             f"{state}；已处理 {summary['files']}/{summary['total']}，异常或跳过 {summary['errors']}。")
         self.lbl_metric_speed.setText(f"耗时: {summary['wall_seconds']}s")
-        self._finish_history(summary, "cancelled" if cancelled else "completed")
+        warnings = summary.get("walk_errors", [])
+        if warnings and not cancelled:
+            state = "部分目录无法读取"
+            self.lbl_current_file.setText(f"{state}，详见扫描汇总")
+        self._finish_history(summary, "cancelled" if cancelled else ("partial" if warnings else "completed"))
+        failures = sum("quarantine_error" in item for item in self.current_threats)
+        partial = sum(item.get("status") == "partial_scan" and item.get("verdict") in {"malicious", "suspicious"}
+                      for item in self.current_threats)
         QMessageBox.information(
             self, state, f"{state}\n已处理: {summary['files']}/{summary['total']}\n"
             f"恶意: {summary['malicious']}；可疑: {summary['suspicious']}；未检出: {summary['clean']}\n"
             f"异常或跳过: {summary['errors']}；耗时: {summary['wall_seconds']} 秒\n"
-            "未检出仅表示已启用引擎没有告警。",
+            f"部分扫描告警: {partial}；自动隔离失败: {failures}；目录错误: {len(warnings)}\n"
+            "未检出仅表示已启用引擎没有告警。" + ("\n" + warnings[0] if warnings else ""),
         )
 
     def _on_scan_error(self, err_msg: str):

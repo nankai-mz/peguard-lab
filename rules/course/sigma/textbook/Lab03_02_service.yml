@@ -1,0 +1,19 @@
+title: PMA Lab03 02 service
+id: fe0cb87a-4366-54a5-8923-c578e15f2837
+status: experimental
+description: Experiment 4 Procmon. Service configuration alone does not prove service
+  execution.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection:
+    Image|endswith: \rundll32.exe
+    TargetObject|endswith: \Services\Irmon\Parameters\ServiceDll
+    Details|endswith: \Lab03-02.dll
+  condition: selection
+falsepositives:
+- Controlled training, renamed files or a coincidentally matching artifact. Verify
+  origin.
+level: medium

@@ -186,7 +186,7 @@ class HistoryManager:
                      item.get("summary_reason") or "", json.dumps(item.get("evidence", []), ensure_ascii=False),
                      timestamp)
                     for item in results
-                    if item.get("status") == "scanned" and item.get("verdict") in {"suspicious", "malicious"}
+                    if item.get("status") in {"scanned", "partial_scan"} and item.get("verdict") in {"suspicious", "malicious"}
                 ))
             conn.execute(
                 """

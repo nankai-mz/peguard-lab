@@ -7,6 +7,15 @@ import math
 from unittest.mock import patch
 
 
+class ThresholdRegression(unittest.TestCase):
+    def test_ties_do_not_exceed_calibration_budget(self):
+        from peguard.training import calibrate_threshold
+        scores = [0.9, 0.8, 0.8, 0.3, 0.1]
+        threshold = calibrate_threshold(scores, 0.4)
+        self.assertGreater(threshold, 0.8)
+        self.assertEqual(sum(score >= threshold for score in scores), 1)
+
+
 def fixture_pe():
     data = bytearray(0x400)
     data[:2] = b"MZ"

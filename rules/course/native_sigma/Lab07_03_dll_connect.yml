@@ -1,0 +1,22 @@
+title: PMA Lab07 03 dll connect
+id: 21d75cc1-c812-5338-95f1-6904aaed6dec
+status: experimental
+description: Experiment 6. Successful loopback connection while the sample DLL was
+  loaded.
+author: PEGuard course project
+logsource:
+  product: windows
+  category: peguard_api_return
+detection:
+  selection:
+    Image|endswith: \rundll32.exe
+    Api: connect
+    Result: 0
+    Address: 127.26.152.13
+    Port: 80
+    LoadedModule|endswith: \Lab07-03.dll
+  condition: selection
+falsepositives:
+- Controlled training, renamed files or a coincidentally matching artifact. Verify
+  origin.
+level: medium

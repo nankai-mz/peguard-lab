@@ -35,6 +35,7 @@ def evaluate(manifest: Path, results: Path, count_suspicious: bool = False) -> d
         raise ValueError(f"results contain {len(extras)} paths outside manifest")
     counts = dict(tp=0, fn=0, fp=0, tn=0, incomplete=0, missing=0)
     statuses = {label: Counter() for label in ("benign", "malicious")}
+    partial_alerts = Counter()
     reasons: dict[str, int] = {}
     elapsed_ms = 0.0
     for path, (label, digest) in entries.items():
@@ -47,6 +48,10 @@ def evaluate(manifest: Path, results: Path, count_suspicious: bool = False) -> d
         status = item.get("status") or "unknown"
         statuses[label][status] += 1
         if status != "scanned":
+            if status == "partial_scan" and item.get("verdict") in {"malicious", "suspicious"}:
+                if digest and (item.get("sha256") or "").lower() != digest:
+                    raise ValueError(f"result SHA-256 does not match the manifest: {path}")
+                partial_alerts[item["verdict"]] += 1
             counts["incomplete"] += 1
             reasons[status] = reasons.get(status, 0) + 1
             continue
@@ -72,6 +77,7 @@ def evaluate(manifest: Path, results: Path, count_suspicious: bool = False) -> d
         "count_suspicious": count_suspicious,
         "counts": counts,
         "incomplete_reasons": reasons,
+        **({"partial_alerts": dict(partial_alerts)} if partial_alerts else {}),
         "scored_count": scored_total,
         "scanned_accuracy": (counts["tp"] + counts["tn"]) / scored_total if scored_total else None,
         "scanned_recall": counts["tp"] / scored_malicious if scored_malicious else None,

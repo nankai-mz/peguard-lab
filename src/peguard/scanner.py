@@ -5,6 +5,7 @@ from collections import deque
 from dataclasses import asdict, dataclass, field
 import hashlib
 import mmap
+import stat
 from pathlib import Path
 import time
 from typing import Iterable, Iterator, Optional
@@ -50,6 +51,7 @@ class ScanResult:
     threat_score: float | None = None
     severity: str | None = None
     summary_reason: str | None = None
+    action_recommendation: str | None = None
     elapsed_ms: float = 0.0
     evidence: list[Evidence] = field(default_factory=list)
     error: str | None = None
@@ -94,11 +96,13 @@ class Scanner:
     def scan(self, path: Path) -> ScanResult:
         start = time.perf_counter()
         result = ScanResult(path=str(path.absolute()), status="error", verdict="unknown")
+        initial_ai = "disabled" if self.ai_model is None else "not_scored"
+        result.ai_status = initial_ai
         try:
-            if path.is_symlink():
+            before = path.lstat()
+            if stat.S_ISLNK(before.st_mode) or getattr(before, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
                 result.status = "skipped_symlink"
                 return result
-            before = path.stat()
             result.size = before.st_size
             if before.st_size > self.max_file_size:
                 result.status = "skipped_oversize"
@@ -135,9 +139,12 @@ class Scanner:
 
             sha256_hit = self.hash_db.get(result.sha256)
             if sha256_hit:
-                result.evidence.append(Evidence("sha256", sha256_hit, "high", f"Exact SHA-256 match: {sha256_hit}"))
+                if self.ai_model is not None:
+                    result.ai_status = "hash_short_circuit"
+                result.evidence.append(Evidence("sha256", sha256_hit, "critical", f"Exact SHA-256 match: {sha256_hit}"))
                 result.status = "scanned"
                 result.verdict = "malicious"
+                result.action_recommendation = "quarantine"
                 result.threat_score = 1.0
                 result.severity = "critical"
                 result.summary_reason = f"Exact SHA-256 signature hit: {sha256_hit}"
@@ -153,7 +160,9 @@ class Scanner:
                     namespace = getattr(match, "namespace", None)
                     source = self.yara_rules.sources.get(namespace) if isinstance(self.yara_rules, YaraRules) else None
                     evidence_type = (source.evidence_type if source else None) or metadata.get("evidence_type", "indicator")
-                    level = str(metadata.get("confidence", "medium")).lower()
+                    score = metadata.get("score")
+                    fallback = "high" if isinstance(score, (int, float)) and 80 <= score <= 100 else "medium"
+                    level = str(metadata.get("confidence", fallback)).lower()
                     if level not in {"high", "medium", "low"}:
                         level = "medium"
                     author = metadata.get("author")
@@ -189,17 +198,16 @@ class Scanner:
             if self.ai_model is not None:
                 if result.size > self.ai_model.max_file_size:
                     result.ai_status = "skipped_oversize"
-                    result.status = "partial_scan"
-                    return result
-                result.ai_score = self.ai_model.score(path)
-                result.ai_status = "scored"
-                if result.ai_score >= self.ai_model.threshold:
-                    result.evidence.append(Evidence(
-                        engine="ember2024",
-                        name="model_threshold",
-                        level="medium",
-                        description=f"EMBER2024 score {result.ai_score:.4f} >= threshold {self.ai_model.threshold:.4f}",
-                    ))
+                else:
+                    result.ai_score = self.ai_model.score(path)
+                    result.ai_status = "scored"
+                    if result.ai_score >= self.ai_model.threshold:
+                        result.evidence.append(Evidence(
+                            engine="ember2024",
+                            name="model_threshold",
+                            level="high" if result.ai_score >= 0.9 else "medium",
+                            description=f"EMBER2024 score {result.ai_score:.4f} >= threshold {self.ai_model.threshold:.4f}",
+                        ))
 
             after_rules = path.stat()
             if (before.st_size, before.st_mtime_ns) != (after_rules.st_size, after_rules.st_mtime_ns):
@@ -208,7 +216,7 @@ class Scanner:
                 result.ssdeep = None
                 result.tlsh = None
                 result.ai_score = None
-                result.ai_status = None
+                result.ai_status = initial_ai
                 result.threat_score = None
                 result.severity = None
                 result.summary_reason = None
@@ -222,11 +230,16 @@ class Scanner:
                 ai_score=result.ai_score,
                 fuzzy_matches=fuzzy_matches_info,
             )
-            result.status = "scanned"
-            result.verdict = decision.verdict
+            partial = result.ai_status == "skipped_oversize"
+            result.status = "partial_scan" if partial else "scanned"
+            result.verdict = "unknown" if partial and decision.verdict == "no_detection" else decision.verdict
             result.threat_score = decision.threat_score
             result.severity = decision.severity
+            result.action_recommendation = "review" if partial else decision.action_recommendation
             result.summary_reason = decision.summary_reason
+            if result.verdict == "unknown":
+                result.threat_score = result.severity = None
+                result.summary_reason = "AI size limit exceeded; no complete verdict."
 
         except OSError as exc:
             result.status = "io_error"

@@ -23,6 +23,21 @@ SYSMON_XML = """<Events>
 
 
 class VMwareConfigTests(unittest.TestCase):
+    def test_isolation_requires_explicit_hgfs_disable(self):
+        from contextlib import nullcontext
+        from unittest.mock import patch
+        from peguard.vmware import inspect_vm
+        with tempfile.TemporaryDirectory() as tmp:
+            vmx = Path(tmp) / "test.vmx"
+            with patch("peguard.vmware.ascii_alias", return_value=nullcontext(vmx.parent)), \
+                    patch("peguard.vmware.shutil.which", return_value=str(vmx)), \
+                    patch("peguard.vmware.subprocess.run") as run:
+                run.return_value.returncode = 0
+                for hgfs in (False, True):
+                    flags = ["copy", "paste", "dnd"] + (["hgfs"] if hgfs else [])
+                    vmx.write_text("".join(f'isolation.tools.{name}.disable = "TRUE"\n' for name in flags))
+                    self.assertEqual(inspect_vm(vmx)["basic_isolation_checks_passed"], hgfs)
+
     def test_read_vmx(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "test.vmx"
